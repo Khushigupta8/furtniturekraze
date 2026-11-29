@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore upholstered, ottoman, divan and wooden beds at The Furniture Brands. Browse by style or size and find inspiration for your bedroom.">
+  <title>The Furniture Brands | Find Your Perfect Bed</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="storefront.js"></script>
+</head>
+<body id="top">
+  <div class="page">
+    <p class="top-bar">Beds, mattresses and bedroom inspiration</p>
+    <header class="masthead">
+      <a class="wordmark" href="index.html">
+        <img src="assets/brand-mark.svg" alt="" width="64" height="64">
+        <span class="brand-type"><span class="brand-the">The</span><span class="brand-name">Furniture Brands</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="beds.html">Beds</a>
+        <a href="mattresses.html">Mattresses</a>
+        <a href="beds.html#sizes">Shop by Size</a>
+        <a href="lookbook.html">Lookbook</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="text-button" id="search-button">Search</button>
+        <button type="button" class="bag" id="bag-button">
+          <img src="assets/bag.jpg" alt="">Bag (<span id="bag-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-carousel" aria-label="Featured collections" aria-roledescription="carousel">
+      <div class="intro hero-slide" id="hero-beds" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <div class="hero-copy">
+          <h1 id="intro-heading">Find Your <em>Perfect Bed</em></h1>
+          <p>From soft upholstered frames to clever under-bed storage, find a bed that fits the way you live.</p>
+          <a class="cta" href="beds.html">Shop Beds</a><br>
+          <a class="secondary-link" href="lookbook.html">Explore the Lookbook</a>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/hero-country-bedroom.jpg" alt="Sunlit bedroom with an ivory upholstered bed, olive linens, and walnut nightstands" width="1536" height="1024" fetchpriority="high">
+        </div>
+      </div>
+      <div class="intro hero-slide" id="hero-storage" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+        <div class="hero-copy">
+          <h2>Make Room <em>for More</em></h2>
+          <p>Lift the mattress to store spare bedding and blankets inside an ottoman bed.</p>
+          <button type="button" class="cta" id="hero-storage-button">Explore Ottoman Beds</button>
+        </div>
+        <div class="hero-photo collection-photo">
+          <img src="assets/hero-ottoman-bedroom.jpg" alt="An upholstered ottoman bed with its storage compartment open" width="1536" height="1024" loading="lazy">
+        </div>
+      </div>
+      <div class="intro hero-slide" id="hero-lookbook" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
+        <div class="hero-copy">
+          <h2>Style Your <em>Bedroom</em></h2>
+          <p>Find a look you love, from layered neutrals to bright, airy rooms.</p>
+          <a class="cta" href="lookbook.html">Explore the Lookbook</a>
+        </div>
+        <div class="hero-photo collection-photo">
+          <img src="assets/hero-oak-bedroom.jpg" alt="Oak bed dressed in ivory linen in a bright bedroom" width="1536" height="1024" loading="lazy">
+        </div>
+      </div>
+      <div class="carousel-controls" aria-label="Hero slide controls" role="group" hidden>
+        <button type="button" id="hero-previous" aria-label="Previous slide">←</button>
+        <button type="button" data-slide="0" aria-controls="hero-beds" aria-label="Slide 1, Beds" aria-current="true">1</button>
+        <button type="button" data-slide="1" aria-controls="hero-storage" aria-label="Slide 2, Ottoman Beds">2</button>
+        <button type="button" data-slide="2" aria-controls="hero-lookbook" aria-label="Slide 3, Bedroom Lookbook">3</button>
+        <button type="button" id="hero-next" aria-label="Next slide">→</button>
+      </div>
+      <p id="hero-status" class="visually-hidden" role="status"></p>
+      </section>
+
+      <section class="container" id="beds" aria-labelledby="collections-heading">
+        <header class="section-heading">
+          <h2 id="collections-heading">Shop by <em>Bed Style</em></h2>
+        </header>
+        <div class="collections" id="catalog">
+        <button type="button" class="collection" data-preview="Upholstered Beds" data-description="Fabric-covered frames and padded headboards for a softer bedroom.">
+          <img src="assets/lookbook-layered.jpg" alt="" width="512" height="1024" loading="lazy">
+          Upholstered Beds
+        </button>
+        <button type="button" class="collection" data-preview="Ottoman Beds" data-description="Lift the mattress platform to access storage beneath the bed.">
+          <img src="assets/hero-ottoman-bedroom.jpg" alt="" width="1536" height="1024" loading="lazy">
+          Ottoman Beds
+        </button>
+        <button type="button" class="collection" data-preview="Divan Beds" data-description="A compact upholstered base with optional pull-out drawers.">
+          <img src="assets/divan.jpg" alt="" width="228" height="232">
+          Divan Beds
+        </button>
+        <button type="button" class="collection" data-preview="Wooden Beds" data-description="Classic timber frames with natural grain and a slatted headboard.">
+          <img src="assets/hero-oak-bedroom.jpg" alt="" width="1536" height="1024" loading="lazy">
+          Wooden Beds
+        </button>
+        </div>
+      </section>
+
+      <figure class="feature">
+        <img src="assets/comfort.jpg" alt="A cream upholstered bed between walnut bedside tables, set against the word Comfort" width="1024" height="481">
+      </figure>
+
+      <section class="container mattress" id="mattresses" aria-labelledby="mattress-heading">
+        <img src="assets/mattress.jpg" alt="Sunlight across a textured ivory headboard and pillow" width="529" height="293">
+        <div>
+          <h2 id="mattress-heading">Make Room for <em>Better Sleep</em></h2>
+          <p>Discover our collection of premium mattresses, thoughtfully designed for lasting comfort, support and a more restful night.</p>
+          <a class="cta" href="mattresses.html">Explore Mattresses</a>
+        </div>
+      </section>
+
+      <section class="container lookbook" id="lookbook" aria-labelledby="lookbook-heading">
+        <header class="section-heading">
+          <h2 id="lookbook-heading">The Bedroom <em>Lookbook</em></h2>
+          <p>Three ways to style the space you wake up in.</p>
+        </header>
+        <div class="lookbook-grid">
+          <figure>
+            <img src="assets/lookbook-layered.jpg" alt="Curved ivory headboard and layered olive-green bedding" width="512" height="1024" loading="lazy">
+            <figcaption>Layered Neutrals</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/lookbook-storage.jpg" alt="Cream ottoman bed with neatly arranged bedding in the storage compartment" width="512" height="1024" loading="lazy">
+            <figcaption>Calm with Storage</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/lookbook-airy.jpg" alt="White bedding in a bright bedroom" width="512" height="1024" loading="lazy">
+            <figcaption>Light and Airy</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="size-guide" id="sizes" aria-labelledby="sizes-heading">
+        <img src="assets/hero-oak-bedroom.jpg" alt="Solid oak bed with white linen and space around the frame" width="1536" height="1024" loading="lazy">
+        <div class="size-copy">
+          <h2 id="sizes-heading">Find Your Fit</h2>
+          <p>Start with the space you have, from a compact single to a roomy super king.</p>
+          <nav aria-label="Bed sizes">
+        <ul class="size-list">
+          <li><button type="button" data-preview="Single Beds" data-description="A compact size for one sleeper or a smaller bedroom.">Single</button></li>
+          <li><button type="button" data-preview="Double Beds" data-description="A versatile size for guest rooms and shared bedrooms.">Double</button></li>
+          <li><button type="button" data-preview="King Beds" data-description="Extra sleeping space for a shared bedroom.">King</button></li>
+          <li><button type="button" data-preview="Super King Beds" data-description="Our widest size, suited to a larger bedroom.">Super King</button></li>
+        </ul>
+          </nav>
+        </div>
+      </section>
+
+      <section class="container support" id="help" aria-labelledby="help-heading">
+        <header class="section-heading"><h2 id="help-heading">Shopping <em>Help</em></h2><a href="help.html">View Shopping Help</a></header>
+        <details>
+          <summary>How do I choose a bed size?</summary>
+          <p>Measure your room and leave space around the bed for doors, drawers and walkways. Compare the overall frame dimensions as well as the mattress size before ordering.</p>
+        </details>
+        <details>
+          <summary>What is the difference between an ottoman and a divan?</summary>
+          <p>An ottoman lifts to reveal storage beneath the mattress. A divan uses a compact upholstered base and can have drawers that open from the sides.</p>
+        </details>
+        <details>
+          <summary>What should I measure for delivery?</summary>
+          <p>Check your doorway, stair turns and lift opening. Compare the tightest point on the delivery route with the packaged dimensions of your bed.</p>
+        </details>
+      </section>
+      <section class="container feature-story" data-arrival aria-labelledby="home-storage">
+        <img src="assets/hero-ottoman-bedroom.jpg" alt="An ottoman bed lifted to reveal folded blankets and pillows underneath" width="1536" height="1024" loading="lazy">
+        <div class="feature-story-copy">
+          <h2 id="home-storage">A Place for <em>Everything</em></h2>
+          <p>Keep spare duvets and pillows close to hand with a lift-up base. An ottoman gives you under-bed storage even when there’s little room to open drawers.</p>
+          <button class="cta" type="button" data-product="Ottoman Beds">Explore Ottoman Beds</button>
+        </div>
+      </section>
+      <section class="container inner-section" data-arrival aria-labelledby="home-start">
+        <header class="section-heading"><h2 id="home-start">Start with <em>Your Room</em></h2></header>
+        <div class="info-grid guide-cards">
+          <article><h3>Measure the Space</h3><p>Check the space around the frame for doors, drawers, and a clear walkway.</p><a href="help.html#room-checklist">See the Room Checklist</a></article>
+          <article><h3>Choose a Mattress</h3><p>Compare the feel of springs and foam, then match the mattress to your frame.</p><a href="mattresses.html">Compare Mattress Types</a></article>
+          <article><h3>Find Your Style</h3><p>See how oak, fabric, and warm neutrals change the feel of a bedroom.</p><a href="lookbook.html">Explore the Lookbook</a></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="wordmark" href="index.html">
+              <img src="assets/brand-mark.svg" alt="" width="64" height="64">
+              <span class="brand-type"><span class="brand-the">The</span><span class="brand-name">Furniture Brands</span></span>
+            </a>
+            <p>Beds, mattresses and ideas for a bedroom that feels like home.</p>
+          </div>
+          <nav aria-label="Shop footer navigation">
+            <h2>Shop</h2>
+            <ul>
+              <li><a href="beds.html">Browse Beds</a></li>
+              <li><a href="mattresses.html">Mattresses</a></li>
+              <li><a href="beds.html#sizes">Shop by Size</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Help footer navigation">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="lookbook.html">Bedroom Lookbook</a></li>
+              <li><a href="help.html">Shopping Help</a></li>
+              <li><a href="#top">Back to Top</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom"><small>© The Furniture Brands</small><small>Storefront demo · Sample products and prices</small></div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog aria-labelledby="preview-title">
+    <h2 id="preview-title"></h2>
+    <p id="preview-description"></p>
+    <div class="dialog-controls" id="preview-controls"></div>
+    <form class="dialog-close" method="dialog"><button class="text-button">Close</button></form>
+  </dialog>
+</body>
+</html>

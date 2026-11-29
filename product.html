@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore bed details, sizes, and an interactive 3D frame preview.">
+  <title>Bed Details | The Furniture Brands</title>
+  <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="storefront.js"></script>
+  <script defer src="product.js"></script>
+</head>
+<body id="top">
+  <div class="page">
+    <p class="top-bar">Beds, mattresses and bedroom inspiration</p>
+    <header class="masthead">
+      <a class="wordmark" href="index.html">
+        <img src="assets/brand-mark.svg" alt="" width="64" height="64">
+        <span class="brand-type"><span class="brand-the">The</span><span class="brand-name">Furniture Brands</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="beds.html">Beds</a>
+        <a href="mattresses.html">Mattresses</a>
+        <a href="beds.html#sizes">Shop by Size</a>
+        <a href="lookbook.html">Lookbook</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="text-button" id="search-button">Search</button>
+        <button type="button" class="bag" id="bag-button">
+          <img src="assets/bag.jpg" alt="">Bag (<span id="bag-count">0</span>)
+        </button>
+      </div>
+    </header>
+    <main class="container product-page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="beds.html">Beds</a><span aria-hidden="true">/</span><span id="product-crumb" aria-current="page">Product details</span></nav>
+      <div class="product-layout">
+        <section class="product-gallery" aria-label="Product images and 3D preview">
+          <div class="product-media">
+            <img id="product-photo" src="assets/hero-ottoman-bedroom.jpg" alt="Cream ottoman bed with storage open" width="1536" height="1024">
+            <div id="model-panel" hidden>
+              <canvas id="bed-model" tabindex="0" aria-label="Interactive bed model. Use the arrow keys to rotate.">Interactive 3D bed model.</canvas>
+              <div class="model-controls">
+                <button type="button" data-turn="-1" aria-label="Rotate left">Rotate left</button>
+                <button type="button" data-turn="1" aria-label="Rotate right">Rotate right</button>
+                <button type="button" id="reset-model">Reset</button>
+              </div>
+              <p>Drag to rotate. The model illustrates the frame style.</p>
+            </div>
+          </div>
+          <div class="model-controls" aria-label="Choose a product view">
+            <button type="button" aria-pressed="true" id="view-photo">Product photo</button>
+            <button type="button" aria-pressed="false" id="view-model">Interactive 3D view</button>
+          </div>
+        </section>
+        <section class="product-buy" aria-labelledby="product-name">
+          <h1 id="product-name">Ottoman Beds</h1>
+          <p class="product-price" id="product-price" aria-live="polite"></p>
+          <p id="product-description"></p>
+          <form class="dialog-controls" id="product-config">
+            <label>Bed size <select id="product-size" name="size"></select></label>
+            <p id="product-size-note"></p>
+            <button type="submit" class="cta">Add to Bag</button>
+          </form>
+          <a href="mattresses.html#match-heading">View mattress sizing</a>
+        </section>
+      </div>
+      <section class="support product-details" aria-labelledby="product-details-heading">
+        <header class="section-heading"><h2 id="product-details-heading">Product <em>Details</em></h2></header>
+        <details open><summary>Frame and storage</summary><p id="product-spec"></p></details>
+        <details><summary>Mattress fit</summary><p>The size selector shows the matching mattress dimensions. Allow extra room for the frame and any headboard or footboard.</p></details>
+        <details><summary>Delivery access</summary><p>Measure doorways, stairs and lifts before ordering. <a href="help.html#delivery-heading">See the delivery checklist</a>.</p></details>
+      </section>
+      <section class="inner-section" aria-labelledby="related-beds">
+        <header class="section-heading"><h2 id="related-beds">Explore Other <em>Bed Styles</em></h2></header>
+        <div id="related-products" class="collections"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="wordmark" href="index.html">
+              <img src="assets/brand-mark.svg" alt="" width="64" height="64">
+              <span class="brand-type"><span class="brand-the">The</span><span class="brand-name">Furniture Brands</span></span>
+            </a>
+            <p>Beds, mattresses and ideas for a bedroom that feels like home.</p>
+          </div>
+          <nav aria-label="Shop footer navigation">
+            <h2>Shop</h2>
+            <ul>
+              <li><a href="beds.html">Browse Beds</a></li>
+              <li><a href="mattresses.html">Mattresses</a></li>
+              <li><a href="beds.html#sizes">Shop by Size</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Help footer navigation">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="lookbook.html">Bedroom Lookbook</a></li>
+              <li><a href="help.html">Shopping Help</a></li>
+              <li><a href="#top">Back to Top</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom"><small>© The Furniture Brands</small><small>Storefront demo · Sample products and prices</small></div>
+      </div>
+    </footer>
+  </div>
+  <dialog aria-labelledby="preview-title">
+    <h2 id="preview-title"></h2>
+    <p id="preview-description"></p>
+    <div class="dialog-controls" id="preview-controls"></div>
+    <form class="dialog-close" method="dialog"><button class="text-button">Close</button></form>
+  </dialog>
+</body>
+</html>

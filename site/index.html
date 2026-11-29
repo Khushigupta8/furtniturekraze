@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FurnitureKraze | Handmade Beds Made to Order</title>
+<meta name="description" content="Handmade divan, ottoman, wingback and upholstered beds, made to order in the UK. See every bed in 3D, spin it 360° and place it in your room with AR.">
+<link rel="icon" href="assets/fk-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fk.css">
+</head>
+<body data-page="home">
+<div id="progress"></div>
+<div class="announce" aria-label="Offers"><div class="marquee" id="marquee"></div></div>
+<header class="mast" id="mast">
+  <div class="in">
+    <a class="wordmark" href="index.html" aria-label="FurnitureKraze home">
+      <img src="assets/fk-mark.svg" alt="" width="40" height="40">
+      <span class="wm">Furniture<b>Kraze</b></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <div class="dd"><a href="shop.html">Beds</a>
+        <div class="dd-menu">
+          <div class="dd-col"><b>By style</b><a href="divan-beds.html">Divan Beds</a><a href="ottoman-beds.html">Ottoman Beds</a><a href="upholstered-beds.html">Upholstered Beds</a><a href="wingback-beds.html">Wingback Beds</a><a href="sleigh-beds.html">Sleigh Beds</a><a href="shop.html">Shop all</a></div>
+          <div class="dd-col"><b>More for the bedroom</b><a href="headboards.html">Headboards</a><a href="storage-boxes.html">Storage Boxes</a><a href="pet-beds.html">Pet Beds</a><a href="bed-care.html">Bed Care</a></div>
+          <a class="dd-feat" href="studio.html"><img src="assets/img/hero-ottoman-bedroom.webp" alt=""><span>Design your own bed in 3D →</span></a>
+        </div>
+      </div>
+      <a href="mattresses.html">Mattresses</a>
+      <a href="storage-boxes.html">Storage</a>
+      <a href="studio.html">3D Studio</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="showroom.html">Showroom</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div class="hact">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="bagCount">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroH">
+    <div id="heroCanvas" aria-label="3D bedroom with an ottoman bed. Drag to look around."></div>
+    <div class="hero-copy">
+      <p class="hero-kick" data-reveal>Handmade in the UK, made to order</p>
+      <h1 id="heroH" class="split" data-split>Beds made by hand, <em>in your fabric.</em></h1>
+      <p class="lede" data-reveal style="--d:.45s">Choose the frame, the size and one of 52 fabrics. Turn it round in 3D, open the storage, then see it on your own bedroom floor before you order.</p>
+      <div class="ctas" data-reveal style="--d:.6s">
+        <a href="shop.html" class="btn gold">Shop the beds</a>
+        <a href="studio.html" class="link-arrow">Build your own <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-foot" data-reveal style="--d:.8s">
+      <a class="hero-prod" id="heroProd" href="#"><span class="hp-k">On the set</span><b id="heroName">Cidra Ottoman Bed</b><span id="heroMeta"></span></a>
+      <div class="hero-sw" id="heroSw" role="group" aria-label="Try a fabric"></div>
+      <div class="hero-act"><button class="txt-btn" id="heroLift" aria-pressed="false">Lift the storage</button><span class="hint-s">Drag to look around</span></div>
+    </div>
+  </section>
+
+<div class="ribbon" aria-label="Featured beds"><div class="ribbon-track" id="ribbon"></div></div>
+  <!-- COLLECTIONS -->
+  <section class="sec" aria-labelledby="colH" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow" data-reveal>Collections</p><h2 id="colH" class="split" data-split>Shop by <em>Bed Style</em></h2></div>
+        <p data-reveal>From soft upholstered frames to clever under-bed storage, find a bed that fits the way you live.</p>
+      </div>
+      <div class="cols" id="cols"></div>
+    </div>
+  </section>
+
+
+  <!-- BESTSELLERS COVERFLOW -->
+  <section class="sec" style="padding-top:0" aria-labelledby="flowH">
+    <div class="wrap">
+      <div class="center-head"><span class="kick" data-reveal>Bestsellers</span><h2 id="flowH" class="split" data-split><span class="gold-t">Loved</span> beds that define our style</h2><p data-reveal>Our most-loved beds right now. Tap any bed to see it in 360° and AR.</p></div>
+    </div>
+    <div class="flow" id="flow" data-reveal="scale"><div class="flow-ring" id="flowRing"></div></div>
+    <div class="flow-nav"><button id="flowPrev" aria-label="Previous">←</button><button id="flowNext" aria-label="Next">→</button></div>
+  </section>
+
+  <!-- FEATURE -->
+  <section class="feature" aria-labelledby="featH">
+    <img src="assets/img/hero-country-bedroom.webp" alt="" data-parallax>
+    <div class="in">
+      
+      <h2 id="featH" class="split" data-split>Built slowly. <em>Slept on</em> for years.</h2>
+      <p data-reveal>Sustainably sourced solid hardwood, hand-finished upholstery and your choice of size, fabric and headboard, built for you and delivered to your door.</p>
+      <a href="studio.html" class="btn light magnet" data-reveal>Design your bed</a>
+    </div>
+  </section>
+
+
+  <!-- WATERMARK SHOWPIECE -->
+  <section class="showpiece" id="showpiece" aria-labelledby="showH">
+    <div class="word" aria-hidden="true">Bespoke</div>
+    <div id="showCanvas" aria-label="Wingback bed turning as you scroll"></div>
+    <div class="plinth"></div>
+    <div class="show-cap"><div><span class="kick">Handmade to order</span><h3 id="showH" style="margin-top:10px">The <em>Imperial</em> velvet wingback</h3></div><p><a class="link-arrow" id="showLink" href="#">View this bed <span>→</span></a><br><br>Scroll to turn it. Every frame is cut, padded and upholstered by hand in the UK, in your size and your choice of 52 fabrics.</p></div>
+  </section>
+
+  <!-- LAYERS -->
+  <section class="layers" id="layers" aria-labelledby="layH">
+    <div class="sticky">
+      <div class="copy">
+        <p class="eyebrow">Inside the mattress</p>
+        <h2 id="layH">Made for <em>better sleep</em></h2>
+        <p style="color:var(--ink-2);max-width:30rem">Scroll to take a pocket-sprung mattress apart, layer by layer. Up to 4000 individually wrapped springs move independently, so you feel supported, not disturbed.</p>
+        <ol class="layer-list" id="layerList">
+          <li><b>Quilted cool-touch top</b><span>Hand-tufted, breathable damask cover</span></li>
+          <li><b>Cool gel comfort layer</b><span>Draws heat away for a fresher night</span></li>
+          <li><b>Memory foam</b><span>Moulds to your shape and relieves pressure</span></li>
+          <li><b>Pocket spring core</b><span>1000 to 4000 springs, each in its own pocket</span></li>
+          <li><b>Reinforced base &amp; border</b><span>Edge support so you can use the whole surface</span></li>
+        </ol>
+        <a class="link-arrow" href="mattresses.html" style="margin-top:22px">Shop mattresses <span>→</span></a>
+      </div>
+      <div id="layersCanvas" aria-label="3D mattress layers"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" aria-labelledby="rvH">
+    <div class="wrap">
+      <div class="center-head"><span class="kick" data-reveal>Testimonials</span><h2 id="rvH" class="split" data-split>Here's what <span class="gold-t">warm words</span> our customers say</h2></div>
+      <div class="reviews">
+        <div class="rv-photo" data-reveal="scale"><img src="assets/img/lookbook-storage.webp" alt="Ottoman bed with blankets stored underneath" loading="lazy" style="object-position:50% 60%"></div>
+        <div data-reveal style="--d:.1s">
+          <div class="score"><b>4.8</b><div><span class="stars">★★★★★</span><small>Average rating</small></div></div>
+          <p class="quote" id="quote"></p>
+          <div class="who"><i id="whoI"></i><div><b id="whoN"></b><small id="whoP"></small></div></div>
+          <div class="rv-dots" id="rvDots"></div>
+          <p class="placeholder-note">Sample reviews for the mockup, swap in real customer reviews before launch.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fabric-strip" aria-label="Fabric ranges"><div class="marquee" id="fabricStrip"></div></div>
+  </section>
+
+<section class="sec" style="padding-top:0" aria-label="Explore">
+  <div class="wrap teasers">
+    <a class="teaser" href="studio.html" data-reveal><img src="assets/img/hero-ottoman-bedroom.webp" alt="" loading="lazy"><span><small>3D studio</small><b>Design your own bed</b><i>Frame, headboard, fabric, size →</i></span></a>
+    <a class="teaser" href="showroom.html" data-reveal style="--d:.08s"><img src="assets/img/hero-oak-bedroom.webp" alt="" loading="lazy"><span><small>360° showroom</small><b>Walk around our beds</b><i>Drag to look around →</i></span></a>
+    <a class="teaser" href="lookbook.html" data-reveal style="--d:.16s"><img src="assets/img/lookbook-layered.webp" alt="" loading="lazy"><span><small>Lookbook</small><b>Rooms to wake up in</b><i>Ideas by mood and colour →</i></span></a>
+  </div>
+</section>  <!-- USP -->
+  <section class="sec" style="padding-top:0" aria-label="Why shop with us">
+    <div class="wrap">
+      <div class="usps">
+        <div class="usp" data-reveal><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h16v12H3zM19 14h6l4 4v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><h3>Free UK delivery</h3><p>Free doorstep delivery across the UK, with optional assembly and old-bed recycling.</p></div>
+        <div class="usp" data-reveal style="--d:.1s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 3.5 3.5L21 13"/></svg><h3>3-year warranty</h3><p>Every frame is built to last and backed by a three-year guarantee.</p></div>
+        <div class="usp" data-reveal style="--d:.2s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><circle cx="21" cy="13" r="6"/><circle cx="15" cy="21" r="6"/></svg><h3>Free fabric swatches</h3><p>Order up to six swatches free and see the colour in your own light first.</p></div>
+        <div class="usp" data-reveal style="--d:.3s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 13h24M9 19h5"/></svg><h3>Pay later</h3><p>Spread the cost with Klarna in three interest-free payments.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="news">
+      <h2>Sleep on <em>it.</em></h2>
+      <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn light">Join the list</button></form>
+    </div>
+    <div class="fgrid">
+      <div><a class="wordmark" href="index.html"><img src="assets/fk-mark.svg" alt="" width="44" height="44"><span class="wm">Furniture<b>Kraze</b></span></a><p style="max-width:22rem;font-size:.9rem">Handmade beds made to order and delivered across the UK.</p></div>
+      <div><h4>Beds</h4><ul><li><a href="divan-beds.html">Divan Beds</a></li><li><a href="ottoman-beds.html">Ottoman Beds</a></li><li><a href="upholstered-beds.html">Upholstered Beds</a></li><li><a href="wingback-beds.html">Wingback Beds</a></li><li><a href="sleigh-beds.html">Sleigh Beds</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="mattresses.html">Mattresses</a></li><li><a href="storage-boxes.html">Storage Boxes</a></li><li><a href="pet-beds.html">Pet Beds</a></li><li><a href="headboards.html">Headboards</a></li><li><a href="bed-care.html">Bed Care</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="studio.html">3D studio</a></li><li><a href="lookbook.html">Lookbook</a></li><li><a href="showroom.html">360° showroom</a></li><li><a href="help.html">Help &amp; delivery</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© FurnitureKraze</span><span>Design mockup · products, photos and prices from the live catalogue</span></div>
+  </div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <header><h2>Your <em>bag</em></h2><button class="icon-btn" id="dClose" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="d-items" id="dItems"></div><div class="d-foot" id="dFoot"></div>
+</aside>
+<div class="search" id="search" role="dialog" aria-label="Search" aria-hidden="true">
+  <div class="in">
+    <div class="bar"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sInput" type="search" placeholder="Search ottoman, velvet, mattress…" aria-label="Search the store"><button class="icon-btn" id="sClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="s-res" id="sRes"></div>
+  </div>
+</div>
+<div class="cam" id="cam" aria-label="Camera room preview">
+  <video id="camVideo" playsinline muted autoplay></video><div class="fake-room" id="fakeRoom" hidden></div>
+  <div id="camStage"></div><div class="reticle" id="reticle"></div>
+  <div class="cam-top"><div><b id="camName"></b><div id="camMsg">Drag to turn · slide to resize</div></div><button class="icon-btn" id="camClose" aria-label="Close camera preview" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="cam-ui"><label>Size <input type="range" id="camScale" min="0.4" max="1.6" step="0.01" value="1"></label><button class="pill" id="camSnap">Save photo</button></div>
+</div>
+<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script>window.ROOT="";</script>
+<script defer src="assets/fk-data.js"></script>
+<script defer src="assets/fk-engine.js"></script>
+<script defer src="assets/fk-ui.js"></script>
+</body>
+</html>

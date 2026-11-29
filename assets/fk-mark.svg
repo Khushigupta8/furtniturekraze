@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d1814"/>
+  <!-- placeholder mark: a headboard arch with a gold base line -->
+  <path d="M15 46V27c0-9.4 7.6-17 17-17s17 7.6 17 17v19h-6V27.5C43 21.2 38.1 16 32 16s-11 5.2-11 11.5V46z" fill="#f3e7d6"/>
+  <path d="M26 46V30.5c0-3.6 2.7-6.5 6-6.5s6 2.9 6 6.5V46h-4V31c0-1.4-.9-2.6-2-2.6s-2 1.2-2 2.6v15z" fill="#d6ae75"/>
+  <rect x="11" y="47" width="42" height="3" rx="1.5" fill="#d6ae75"/>
+</svg>

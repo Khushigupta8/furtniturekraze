@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#2c241d"/>
+  <!-- The T and F share a stem. The B wraps around both letters. -->
+  <path fill="#f6ead8" d="M11 16h33v6h-1.5l-2-3H26v12h11l2-2.5h1.5v8H39L37 34H26v11l4 2v1H17v-1l4-2V19h-6l-2.5 3H11z"/>
+  <path fill="#d6ae75" d="M33 10h9c7.5 0 12 3.6 12 8.8 0 4.1-3 7.4-7.6 9 5.5 1.5 8.6 5.2 8.6 10.1C55 45.7 48.5 51 39 51h-6v-2.5h5.8c6.9 0 11.2-4.1 11.2-10.5 0-5.8-4.2-8.8-11.8-8.8H33v-2.7h5.8c6.5 0 10.4-3 10.4-7.6 0-4-3-6.4-8.2-6.4h-8z"/>
+</svg>
