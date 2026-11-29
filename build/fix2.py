@@ -1,0 +1,7 @@
+s=open('template.html',encoding='utf-8').read()
+s=s.replace('XL)\x08','XL)\b')
+open('template.html','w',encoding='utf-8').write(s)
+b=open('build.py',encoding='utf-8').read()
+b=b.replace(".replace('Fffd','£')",".replace('\ufffd','£')")
+open('build.py','w',encoding='utf-8').write(b)
+print('\x08' in s)

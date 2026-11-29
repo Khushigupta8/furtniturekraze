@@ -882,3 +882,8 @@ nav.main>a,nav.main .dd>a{font-size:.93rem;font-weight:500}
   .sec{padding:56px 0}
   .center-head{margin-bottom:26px}
 }
+.co-form{display:grid;gap:10px}
+.co-form input,.co-form textarea{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--rule);padding:11px 16px;background:#fff;font:inherit;color:var(--ink);resize:vertical}
+.co-form input:focus,.co-form textarea:focus{outline:none;border-color:var(--ink)}
+.co-note{margin-bottom:4px}
+.co-form .rm{justify-self:center}

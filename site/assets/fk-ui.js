@@ -14,6 +14,9 @@ const pimg=(p,i=0,sz='s')=>{if(!p.im.length)return null;i=Math.min(i,p.im.length
 const pfull=(p,i=0)=>pimg(p,i,'l');
 function toast(t){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Supabase (publishable key: safe in the browser, tables are locked down by row level security) ---------- */
+const SB={url:'https://ctjyzqxsdtmnydxbfqqr.supabase.co',key:'sb_publishable_Xi_trCmBrzPx1Y8F7T47KQ_m2wIupjH'};
+function sbInsert(table,row){return fetch(SB.url+'/rest/v1/'+table,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)})}
 
 /* ---------- announcement, split headings, reveal ---------- */
 (()=>{const el=$('#marquee');if(!el)return;const items=['Black Friday, up to 15% off beds','Free UK doorstep delivery','Handmade in the UK, made to order','3-year warranty on every frame','Up to 6 free fabric swatches','Pay later with Klarna','Old bed recycling available'];
@@ -64,7 +67,23 @@ function renderBag(){
    <div class="row total"><span>Total</span><span>${money(sub-disc)}</span></div><p class="klarna">or 3 interest-free payments of ${money((sub-disc)/3)} with <b>Klarna.</b></p><button class="btn gold" id="checkout" style="justify-content:center">Checkout</button>`;
 }
 $('#dItems').addEventListener('click',e=>{const d=e.target.closest('[data-dq]');if(d){const b=bag[+d.dataset.dq];b.q=Math.max(1,b.q+ +d.dataset.d)}const r=e.target.closest('[data-rm]');if(r)bag.splice(+r.dataset.rm,1);if(d||r){saveBag();bagCount();renderBag()}});
-$('#dFoot').addEventListener('click',e=>{if(e.target.id==='promoBtn'){const v=$('#promoIn').value.trim().toUpperCase();if(v==='SUMMER15'||v==='BLACKFRIDAY'){promo=.15;store.set('fk-promo',promo);toast('Promo applied, 15% off');renderBag()}else toast('That code isn’t valid')}if(e.target.id==='checkout')toast('Checkout is not connected in this mockup')});
+$('#dFoot').addEventListener('click',e=>{if(e.target.id==='promoBtn'){const v=$('#promoIn').value.trim().toUpperCase();if(v==='SUMMER15'||v==='BLACKFRIDAY'){promo=.15;store.set('fk-promo',promo);toast('Promo applied, 15% off');renderBag()}else toast('That code isn’t valid')}if(e.target.id==='checkout')renderCheckout();if(e.target.id==='coBack')renderBag()});
+function renderCheckout(){const sub=bag.reduce((s,b)=>s+b.price*b.q,0),disc=sub*promo;
+  $('#dFoot').innerHTML=`<form class="co-form" id="coForm"><p class="co-note">Send us your order and we’ll call to confirm delivery and take payment. Total <b>${money(sub-disc)}</b></p>
+   <input name="customer_name" required maxlength="200" autocomplete="name" placeholder="Full name" aria-label="Full name">
+   <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address" aria-label="Email address">
+   <input name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="Phone number" aria-label="Phone number">
+   <textarea name="address" required maxlength="1000" rows="2" autocomplete="street-address" placeholder="Delivery address" aria-label="Delivery address"></textarea>
+   <input name="postcode" required maxlength="12" autocomplete="postal-code" placeholder="Postcode" aria-label="Postcode">
+   <button class="btn gold" style="justify-content:center">Place order request</button><button type="button" class="rm" id="coBack">Back to bag</button></form>`;
+  $('#coForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('.btn');const d=Object.fromEntries(new FormData(f));
+   const items=bag.map(b=>{const p=byId(b.id);return{id:b.id,name:p?p.n:'',options:b.sel,qty:b.q,price:b.price}});
+   const id=(crypto.randomUUID&&crypto.randomUUID())||undefined;btn.disabled=true;btn.textContent='Sending…';
+   try{const r=await sbInsert('orders',{...(id?{id}:{}),...d,items,promo_code:promo?'15%':null,subtotal:+sub.toFixed(2),discount:+disc.toFixed(2),total:+(sub-disc).toFixed(2)});
+    if(!r.ok)throw new Error(r.status);bag.length=0;saveBag();bagCount();promo=0;store.set('fk-promo',0);
+    $('#dItems').innerHTML=`<div class="d-empty"><p style="font:400 1.7rem var(--serif);color:var(--ink);margin-bottom:8px">Thank you, ${esc(d.customer_name.split(' ')[0])}</p><p>Your order request is in${id?' (ref '+id.slice(0,8).toUpperCase()+')':''}. We’ll be in touch within one working day to confirm.</p></div>`;
+    $('#dFoot').innerHTML=`<a class="btn" href="${ROOT}shop.html" style="justify-content:center">Keep browsing</a>`}
+   catch(err){btn.disabled=false;btn.textContent='Place order request';toast('Sorry, that didn’t go through. Please try again')}})}
 function lockIfOpen(){const any=$('#drawer').classList.contains('on')||$('#search').classList.contains('on');$('#overlay').classList.toggle('on',any);document.body.classList.toggle('locked',$('#drawer').classList.contains('on'))}
 function openDrawer(){renderBag();$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');lockIfOpen();setTimeout(()=>$('#dClose').focus(),300)}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');lockIfOpen()}
@@ -85,7 +104,7 @@ function setMenu(on){const n=$('#nav');n.classList.toggle('open',on);$('#menuBtn
 $('#menuBtn').onclick=()=>setMenu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('#nav,#menuBtn'))setMenu(false)});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-$('#newsForm')?.addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Thanks, you’re on the list')});
+$('#newsForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),email=f.querySelector('input').value.trim();b.disabled=true;try{const r=await sbInsert('newsletter_subscribers',{email,source:location.pathname});if(r.ok||r.status===409){f.reset();toast(r.ok?'Thanks, you’re on the list':'You’re already on the list')}else toast('Sorry, that didn’t go through. Please try again')}catch(err){toast('Sorry, that didn’t go through. Please try again')}b.disabled=false});
 
 /* ---------- AR + camera preview (shared) ---------- */
 let mvReady=null;
