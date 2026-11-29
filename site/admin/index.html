@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · FurnitureKraze</title>
+<link rel="icon" href="../assets/fk-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f2ed;--paper-2:#efe6dc;--card:#fffdfa;--ink:#2f2c2d;--ink-2:#5b5450;--muted:#8a817a;--gold:#92703c;--rule:#e3d9ce;--rule-2:#d9cfc4;--sale:#9c3b2e;--ok:#3f6b4a;--night:#1d1814;
+ --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;line-height:1.05}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
+.btn.sm{height:34px;padding:0 14px;font-size:.88rem}
+.btn.danger{background:transparent;color:var(--sale);border-color:#e4c7c1}
+input,select,textarea{border:1px solid var(--rule-2);background:#fff;border-radius:12px;padding:10px 14px;min-height:42px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #92703c55;outline-offset:1px;border-color:var(--gold)}
+label{display:grid;gap:6px;font-size:.88rem;color:var(--ink-2)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.login form{width:min(400px,100%);background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:36px 32px;display:grid;gap:18px}
+.login .brand{display:flex;align-items:center;gap:10px;font-weight:500}
+.login .brand img{width:30px;height:30px}
+.login h1{font-size:2.3rem}
+.login p{color:var(--ink-2);margin:0}
+.err{color:var(--sale);font-size:.9rem;min-height:1.2em;margin:0}
+
+/* shell */
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.bar .brand{display:flex;align-items:center;gap:10px;font-weight:500;text-decoration:none}
+.bar .brand img{width:26px;height:26px}
+.bar .brand small{color:var(--muted);font-weight:400}
+nav.tabs{display:flex;gap:4px;margin-left:12px}
+nav.tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;color:var(--ink-2)}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.bar .who{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}
+main{max-width:1240px;margin:0 auto;padding:32px 24px 64px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:2.4rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{width:auto;min-width:200px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.stat span{color:var(--ink-2);font-size:.88rem}
+.stat b{display:block;font:400 2.3rem/1.1 var(--serif);margin-top:6px}
+
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;font-size:.82rem;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--rule);background:#fbf7f2}
+td{padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.row{cursor:pointer}tr.row:hover td{background:#fbf7f2}
+td .sub{color:var(--muted);font-size:.86rem}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:500;background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+.pill.new{background:#f3e2c4;color:#6e4f1d}.pill.contacted{background:#e6e1f0;color:#4a3f6b}.pill.confirmed,.pill.paid{background:#dcebdc;color:var(--ok)}
+.pill.dispatched,.pill.delivered{background:#dde6ee;color:#2f4f6b}.pill.cancelled{background:#f1dcd8;color:var(--sale)}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+
+/* order detail drawer */
+.scrim{position:fixed;inset:0;background:#1d181455;z-index:20}
+aside.detail{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:21;overflow:auto;box-shadow:-30px 0 60px -30px #0006;display:flex;flex-direction:column}
+aside.detail header{display:flex;justify-content:space-between;align-items:start;padding:24px 24px 18px;border-bottom:1px solid var(--rule)}
+aside.detail header h3{font-size:1.9rem}
+aside.detail .x{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--muted);padding:4px}
+aside.detail section{padding:20px 24px;border-bottom:1px solid var(--rule);display:grid;gap:12px}
+aside.detail section h4{margin:0;font-size:.82rem;font-weight:500;color:var(--muted)}
+dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}dt{color:var(--muted)}dd{margin:0;word-break:break-word}
+.line{display:flex;justify-content:space-between;gap:12px}
+.line small{display:block;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font:400 1.5rem var(--serif)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:20px 24px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media (max-width:820px){
+ .bar{flex-wrap:wrap;gap:10px;padding:12px 16px}
+ nav.tabs{order:3;width:100%;margin:0;overflow-x:auto}
+ main{padding:24px 16px 48px}
+ .stats{grid-template-columns:1fr 1fr}
+ .tools input,.tools select{min-width:0;flex:1}
+ .tools{width:100%}
+ table.resp thead{display:none}
+ table.resp tr{display:grid;grid-template-columns:1fr auto;padding:12px 16px;border-bottom:1px solid var(--rule);gap:2px 12px}
+ table.resp td{padding:0;border:0}
+ table.resp td.hide-m{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- login -->
+<div class="login" id="loginView" hidden>
+ <form id="loginForm" novalidate>
+  <div class="brand"><img src="../assets/fk-mark.svg" alt="">FurnitureKraze</div>
+  <div><h1>Admin sign in</h1><p>Orders, sign-ups and the product list.</p></div>
+  <label>Email<input type="email" name="email" autocomplete="username" required></label>
+  <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn" id="loginBtn">Sign in</button>
+ </form>
+</div>
+
+<!-- app -->
+<div id="appView" hidden>
+ <header class="top"><div class="bar">
+  <a class="brand" href="../index.html" target="_blank" rel="noopener"><img src="../assets/fk-mark.svg" alt="">FurnitureKraze <small>Admin</small></a>
+  <nav class="tabs" role="tablist">
+   <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+   <button role="tab" data-tab="orders" aria-selected="false">Orders</button>
+   <button role="tab" data-tab="subscribers" aria-selected="false">Subscribers</button>
+   <button role="tab" data-tab="products" aria-selected="false">Products</button>
+  </nav>
+  <div class="who"><span id="whoEmail"></span><button class="btn ghost sm" id="signOut">Sign out</button></div>
+ </div></header>
+
+ <main>
+  <!-- overview -->
+  <section data-view="overview">
+   <div class="head"><h2>Overview</h2><button class="btn ghost sm" data-refresh>Refresh</button></div>
+   <div class="stats">
+    <div class="stat"><span>New orders</span><b id="sNew">–</b></div>
+    <div class="stat"><span>All orders</span><b id="sAll">–</b></div>
+    <div class="stat"><span>Confirmed value</span><b id="sValue">–</b></div>
+    <div class="stat"><span>Subscribers</span><b id="sSubs">–</b></div>
+   </div>
+   <div class="head" style="margin-bottom:14px"><h2 style="font-size:1.7rem">Latest orders</h2><button class="btn ghost sm" data-goto="orders">View all</button></div>
+   <div class="panel" id="recentOrders"></div>
+  </section>
+
+  <!-- orders -->
+  <section data-view="orders" hidden>
+   <div class="head"><h2>Orders</h2>
+    <div class="tools">
+     <input type="search" id="oSearch" placeholder="Search name, email, postcode" aria-label="Search orders">
+     <select id="oStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+     <button class="btn ghost sm" id="oExport">Export CSV</button>
+    </div>
+   </div>
+   <div class="panel" id="ordersTable"></div>
+  </section>
+
+  <!-- subscribers -->
+  <section data-view="subscribers" hidden>
+   <div class="head"><h2>Subscribers</h2>
+    <div class="tools">
+     <input type="search" id="nSearch" placeholder="Search email" aria-label="Search subscribers">
+     <button class="btn ghost sm" id="nExport">Export CSV</button>
+    </div>
+   </div>
+   <div class="panel" id="subsTable"></div>
+  </section>
+
+  <!-- products -->
+  <section data-view="products" hidden>
+   <div class="head"><h2>Products</h2>
+    <div class="tools">
+     <input type="search" id="pSearch" placeholder="Search products" aria-label="Search products">
+     <select id="pCat" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+   </div>
+   <p class="sub" style="color:var(--muted);margin:-8px 0 14px">Read-only for now: the shop still takes prices from its own catalogue file.</p>
+   <div class="panel" id="productsTable"></div>
+  </section>
+ </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="detail" id="detail" hidden aria-label="Order details"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb = supabase.createClient('https://ctjyzqxsdtmnydxbfqqr.supabase.co','sb_publishable_Xi_trCmBrzPx1Y8F7T47KQ_m2wIupjH');
+const STATUSES=['new','contacted','confirmed','paid','dispatched','delivered','cancelled'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>'£'+(+n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const when=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const ref=id=>String(id).slice(0,8).toUpperCase();
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
+let orders=[],subs=[],products=[];
+
+/* ---------- auth ---------- */
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return showLogin();
+  const {data:isAdmin,error}=await sb.rpc('is_admin');
+  if(error||!isAdmin){await sb.auth.signOut();return showLogin('This account does not have admin access.')}
+  $('#whoEmail').textContent=session.user.email;
+  $('#loginView').hidden=true;$('#appView').hidden=false;
+  loadAll();
+}
+function showLogin(msg=''){ $('#appView').hidden=true;$('#loginView').hidden=false;$('#loginErr').textContent=msg }
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=$('#loginBtn');$('#loginErr').textContent='';
+  btn.disabled=true;btn.textContent='Signing in…';
+  const {error}=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+  btn.disabled=false;btn.textContent='Sign in';
+  if(error) return $('#loginErr').textContent=error.message==='Invalid login credentials'?'Email or password is incorrect.':error.message;
+  f.reset();boot();
+});
+$('#signOut').onclick=async()=>{await sb.auth.signOut();showLogin()};
+
+/* ---------- tabs ---------- */
+function go(tab){ $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab)); $$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==tab); try{localStorage.setItem('fk-admin-tab',tab)}catch(e){} }
+$$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)go(g.dataset.goto);if(e.target.closest('[data-refresh]'))loadAll()});
+try{const t=localStorage.getItem('fk-admin-tab');if(t)go(t)}catch(e){}
+
+/* ---------- data ---------- */
+async function loadAll(){
+  const [o,n,p]=await Promise.all([
+    sb.from('orders').select('*').order('created_at',{ascending:false}),
+    sb.from('newsletter_subscribers').select('*').order('created_at',{ascending:false}),
+    sb.from('products').select('id,slug,name,category,price,regular_price,active,has_3d_model').order('name')
+  ]);
+  if(o.error||n.error||p.error){toast('Could not load data: '+(o.error||n.error||p.error).message);return}
+  orders=o.data;subs=n.data;products=p.data;
+  renderOverview();renderOrders();renderSubs();renderProducts();
+}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  $('#sNew').textContent=orders.filter(o=>o.status==='new').length;
+  $('#sAll').textContent=orders.length;
+  $('#sValue').textContent=gbp(orders.filter(o=>['confirmed','paid','dispatched','delivered'].includes(o.status)).reduce((s,o)=>s+(+o.total||0),0));
+  $('#sSubs').textContent=subs.length;
+  $('#recentOrders').innerHTML=orderTable(orders.slice(0,6));
+}
+function orderTable(list){
+  if(!list.length) return '<div class="empty">No orders yet. They appear here when a customer sends an order request from the bag.</div>';
+  return `<table class="resp"><thead><tr><th>Order</th><th>Customer</th><th class="hide-m">Items</th><th>Status</th><th class="num">Total</th></tr></thead><tbody>${list.map(o=>`
+   <tr class="row" data-order="${esc(o.id)}">
+    <td><b>#${ref(o.id)}</b><div class="sub">${when(o.created_at)}</div></td>
+    <td>${esc(o.customer_name)}<div class="sub">${esc(o.email)}</div></td>
+    <td class="hide-m">${(o.items||[]).reduce((s,i)=>s+(+i.qty||0),0)} item(s)<div class="sub">${esc((o.items||[]).map(i=>i.name).filter(Boolean).slice(0,2).join(', '))}</div></td>
+    <td><span class="pill ${esc(o.status)}">${esc(o.status)}</span></td>
+    <td class="num">${gbp(o.total)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- orders ---------- */
+$('#oStatus').innerHTML+=STATUSES.map(s=>`<option value="${s}">${s[0].toUpperCase()+s.slice(1)}</option>`).join('');
+function filteredOrders(){const q=$('#oSearch').value.trim().toLowerCase(),st=$('#oStatus').value;
+  return orders.filter(o=>(!st||o.status===st)&&(!q||[o.customer_name,o.email,o.postcode,o.phone,ref(o.id)].join(' ').toLowerCase().includes(q)))}
+function renderOrders(){$('#ordersTable').innerHTML=orderTable(filteredOrders())}
+$('#oSearch').oninput=renderOrders;$('#oStatus').onchange=renderOrders;
+document.addEventListener('click',e=>{const r=e.target.closest('tr[data-order]');if(r)openOrder(r.dataset.order)});
+
+function openOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const opts=it=>{const s=it.options||{};return (s.extra&&s.extra.length?s.extra:[s.size,s.color,s.headboard,s.storage]).filter(Boolean).join(' · ')};
+  $('#detail').innerHTML=`
+   <header><div><h3>Order #${ref(o.id)}</h3><div class="sub" style="color:var(--muted)">${when(o.created_at)}</div></div><button class="x" data-close aria-label="Close">×</button></header>
+   <section><h4>Customer</h4><dl>
+    <dt>Name</dt><dd>${esc(o.customer_name)}</dd>
+    <dt>Email</dt><dd><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></dd>
+    <dt>Phone</dt><dd><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></dd>
+    <dt>Address</dt><dd style="white-space:pre-line">${esc(o.address)}</dd>
+    <dt>Postcode</dt><dd>${esc(o.postcode)}</dd></dl></section>
+   <section><h4>Items</h4>${(o.items||[]).map(it=>`<div class="line"><div>${esc(it.name||('Product '+it.id))} × ${esc(it.qty)}<small>${esc(opts(it))}</small></div><div class="num">${gbp((+it.price||0)*(+it.qty||0))}</div></div>`).join('')}
+    <div class="line" style="color:var(--muted)"><span>Subtotal</span><span>${gbp(o.subtotal)}</span></div>
+    ${+o.discount?`<div class="line" style="color:var(--sale)"><span>Promo ${esc(o.promo_code||'')}</span><span>−${gbp(o.discount)}</span></div>`:''}
+    <div class="tot"><span>Total</span><span>${gbp(o.total)}</span></div></section>
+   <section><h4>Status and notes</h4>
+    <label>Status<select id="dStatus">${STATUSES.map(s=>`<option ${s===o.status?'selected':''} value="${s}">${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></label>
+    <label>Internal notes<textarea id="dNotes" rows="4" placeholder="Call notes, delivery date, payment reference">${esc(o.notes)}</textarea></label></section>
+   <div class="actions"><button class="btn" id="dSave">Save changes</button><button class="btn danger" id="dDelete">Delete order</button></div>`;
+  $('#detail').hidden=false;$('#scrim').hidden=false;
+  $('#dSave').onclick=async()=>{const b=$('#dSave');b.disabled=true;
+    const {error}=await sb.from('orders').update({status:$('#dStatus').value,notes:$('#dNotes').value}).eq('id',o.id);
+    b.disabled=false;if(error)return toast(error.message);
+    Object.assign(o,{status:$('#dStatus').value,notes:$('#dNotes').value});renderOverview();renderOrders();toast('Order updated');closeDetail()};
+  $('#dDelete').onclick=async()=>{const b=$('#dDelete');
+    if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Click again to delete';return}
+    const {error}=await sb.from('orders').delete().eq('id',o.id);if(error)return toast(error.message);
+    orders=orders.filter(x=>x.id!==o.id);renderOverview();renderOrders();toast('Order deleted');closeDetail()};
+}
+function closeDetail(){$('#detail').hidden=true;$('#scrim').hidden=true}
+$('#scrim').onclick=closeDetail;document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+
+/* ---------- subscribers ---------- */
+function renderSubs(){const q=$('#nSearch').value.trim().toLowerCase();const list=subs.filter(s=>!q||s.email.toLowerCase().includes(q));
+  $('#subsTable').innerHTML=!list.length?'<div class="empty">No subscribers yet. Sign-ups from the footer form appear here.</div>':
+  `<table class="resp"><thead><tr><th>Email</th><th class="hide-m">Signed up on page</th><th>Date</th><th></th></tr></thead><tbody>${list.map(s=>`
+   <tr><td>${esc(s.email)}</td><td class="hide-m sub">${esc(s.source||'')}</td><td class="sub">${when(s.created_at)}</td>
+   <td class="num"><button class="btn danger sm" data-unsub="${s.id}">Remove</button></td></tr>`).join('')}</tbody></table>`}
+$('#nSearch').oninput=renderSubs;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-unsub]');if(!b)return;
+  if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Confirm';return}
+  const {error}=await sb.from('newsletter_subscribers').delete().eq('id',b.dataset.unsub);if(error)return toast(error.message);
+  subs=subs.filter(s=>String(s.id)!==b.dataset.unsub);renderSubs();renderOverview();toast('Subscriber removed')});
+
+/* ---------- products ---------- */
+function renderProducts(){
+  const cats=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();
+  if($('#pCat').options.length===1)$('#pCat').innerHTML+=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  const q=$('#pSearch').value.trim().toLowerCase(),c=$('#pCat').value;
+  const list=products.filter(p=>(!c||p.category===c)&&(!q||p.name.toLowerCase().includes(q)));
+  $('#productsTable').innerHTML=`<table class="resp"><thead><tr><th>Product</th><th class="hide-m">Category</th><th class="num">Price</th><th class="num hide-m">Was</th></tr></thead><tbody>${list.map(p=>`
+   <tr><td><a href="../products/${esc(p.slug)}.html" target="_blank" rel="noopener">${esc(p.name)}</a><div class="sub">#${p.id}${p.has_3d_model?' · 3D model':''}${p.active?'':' · hidden'}</div></td>
+   <td class="hide-m sub">${esc(p.category)}</td><td class="num">${gbp(p.price)}</td><td class="num hide-m sub">${p.regular_price?gbp(p.regular_price):''}</td></tr>`).join('')}</tbody></table>`}
+$('#pSearch').oninput=renderProducts;$('#pCat').onchange=renderProducts;
+
+/* ---------- CSV export ---------- */
+function csv(rows,name){const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const keys=Object.keys(rows[0]||{});
+  const blob=new Blob([[keys.map(c).join(','),...rows.map(r=>keys.map(k=>c(typeof r[k]==='object'&&r[k]!==null?JSON.stringify(r[k]):r[k])).join(','))].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('#oExport').onclick=()=>{const l=filteredOrders();if(!l.length)return toast('Nothing to export');csv(l.map(o=>({ref:ref(o.id),date:o.created_at,status:o.status,name:o.customer_name,email:o.email,phone:o.phone,address:o.address,postcode:o.postcode,items:(o.items||[]).map(i=>`${i.name} x${i.qty}`).join('; '),subtotal:o.subtotal,discount:o.discount,total:o.total,notes:o.notes})),'furniturekraze-orders.csv')};
+$('#nExport').onclick=()=>{if(!subs.length)return toast('Nothing to export');csv(subs.map(s=>({email:s.email,source:s.source,date:s.created_at})),'furniturekraze-subscribers.csv')};
+
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showLogin()});
+boot();
+</script>
+</body>
+</html>
