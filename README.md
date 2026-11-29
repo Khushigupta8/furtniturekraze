@@ -29,7 +29,7 @@ https://furniturekraze.vercel.app/admin/ (login details are in the git-ignored `
 | Tab | What it controls |
 |---|---|
 | Orders | Order requests from the bag: status, notes, CSV export |
-| Products | Add, edit, hide or archive products; photos (uploaded to Supabase Storage), sizes, prices, sale prices, 3D models (.glb) |
+| Products | Add, edit, hide or archive products; bulk CSV import and export; photos (uploaded to Supabase Storage), sizes, prices, sale prices, 3D models (.glb) |
 | Swatches | Free fabric swatch requests from product pages |
 | Promo codes | Codes customers type in the bag (checked privately by `check_promo()`) |
 | Reviews | Home page reviews; the section hides when none are live |

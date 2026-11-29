@@ -183,6 +183,8 @@ dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}dt{color:v
      <input type="search" id="pSearch" placeholder="Search products" aria-label="Search products">
      <select id="pType" aria-label="Filter by type"><option value="">All types</option></select>
      <select id="pShow" aria-label="Filter by status"><option value="">Live and hidden</option><option value="live">Live only</option><option value="hidden">Hidden only</option><option value="archived">Archived</option></select>
+     <button class="btn ghost sm" id="pImport">Import CSV</button>
+     <button class="btn ghost sm" id="pExport">Export CSV</button>
      <button class="btn gold sm" id="pAdd">Add product</button>
     </div>
    </div>
@@ -467,6 +469,100 @@ async function saveProduct(){
   if(p)Object.assign(p,res.data);else products.unshift(res.data);
   renderProducts();closeDrawer();toast(p?'Saved. The shop updates within about a minute.':'Product created. It appears on the shop within about a minute.');
 }
+
+/* ---------- product CSV import / export ---------- */
+const CSV_COLS=['slug','name','type','category','price','regular_price','price_max','sizes','description','images','model_url','active'];
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n/)[0]||'';
+  const delim=[',',';','\t'].map(d=>[d,first.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===delim){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(v=>v.trim()))rows.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(v=>v.trim()))rows.push(row);return rows}
+const splitList=v=>String(v||'').split(/\s*[|;\n]\s*|\s*,\s+(?=[A-Z0-9])/).map(s=>s.trim()).filter(Boolean);
+function guessType(s){s=s.toLowerCase();
+  if(/storage box|blanket box|toy box/.test(s))return'box';if(/pet/.test(s)&&/bed|divan/.test(s))return'pet';if(/protector/.test(s))return'protector';if(/pillow/.test(s))return'pillow';
+  if(/mattress/.test(s)&&!/bed frame|divan/.test(s))return'mattress';if(/headboard/.test(s)&&!/bed/.test(s))return'headboard';if(/ottoman/.test(s))return'ottoman';if(/divan/.test(s))return'divan';
+  if(/wing/.test(s))return'wingback';if(/sleigh/.test(s))return'sleigh';if(/ambassador/.test(s))return'ambassador';return'upholstered'}
+function csvToProducts(rows){
+  const head=rows[0].map(h=>h.trim().toLowerCase().replace(/[\s-]+/g,'_'));const col=(...names)=>{for(const n of names){const i=head.indexOf(n);if(i>=0)return i}return -1};
+  const C={id:col('id'),name:col('name','title','product_name'),slug:col('slug','web_address','handle'),type:col('type','product_type'),category:col('category','categories'),
+    price:col('price','price_gbp','sale_price'),reg:col('regular_price','regular_price_gbp','was_price','compare_at_price'),max:col('price_max','max_price_gbp','largest_size_price'),
+    sizes:col('sizes','size'),desc:col('description','long_description'),short:col('short_description'),images:col('images','image_urls','image_url','main_image'),
+    model:col('model_url','model_3d_glb','glb'),active:col('active','in_stock','visible','published'),colours:col('colours','colors','fabrics'),hb:col('headboard_options'),st:col('storage_options')};
+  if(C.name<0&&C.slug<0)throw new Error('The file needs at least a "name" or "slug" column.');
+  const get=(r,k)=>C[k]>=0?String(r[C[k]]??'').trim():'';const num=v=>{if(v==='')return null;const n=+String(v).replace(/[£,\s]/g,'');return isFinite(n)?Math.round(n*100)/100:NaN};
+  return rows.slice(1).map((r,ix)=>{const out={line:ix+2,errors:[],row:{}};const R=out.row;
+    const name=get(r,'name'),slugIn=get(r,'slug');R.slug=slugify(slugIn||name);if(name)R.name=name;
+    const typeIn=get(r,'type').toLowerCase();if(typeIn){const t=Object.keys(TYPES).find(k=>k===typeIn||TYPES[k].toLowerCase()===typeIn);if(t)R.type=t;else out.errors.push(`unknown type "${typeIn}"`)}
+    const cat=get(r,'category');if(cat)R.category=cat.split('|').map(s=>s.trim()).filter(Boolean).pop();
+    const price=num(get(r,'price'));if(price!=null){if(isNaN(price)||price<=0)out.errors.push('price must be above 0');else R.price=price}
+    const reg=num(get(r,'reg'));if(reg!=null&&!isNaN(reg)&&reg>0)R.regular_price=reg;
+    const mx=num(get(r,'max'));if(mx!=null&&!isNaN(mx)&&mx>0)R.price_max=mx;
+    const desc=get(r,'desc')||get(r,'short');if(desc)R.description=desc;
+    const imgs=splitList(get(r,'images')).filter(u=>/^https?:\/\//.test(u));if(imgs.length)R.images=[...new Set(imgs)];
+    const model=get(r,'model');if(/^https?:\/\/.+\.glb(\?|$)/i.test(model))R.model_url=model;
+    const act=get(r,'active').toLowerCase();if(act)R.active=!/^(false|0|no|n|hidden|draft)$/.test(act);
+    const attrs={};let sz=splitList(get(r,'sizes'));const ORDER=['Small Single','Single','Small Double','Double','King','Queen','Super King','Emperor'];
+    if(sz.every(s=>ORDER.includes(s)))sz=sz.sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));if(sz.length)attrs.Size=sz;const co=splitList(get(r,'colours'));if(co.length)attrs.Color=co;
+    const hb=splitList(get(r,'hb'));if(hb.length)attrs.Headboard=hb;const st=splitList(get(r,'st'));if(st.length)attrs.Storage=st;if(Object.keys(attrs).length)out.attrs=attrs;
+    const idIn=+get(r,'id');out.match=products.find(p=>p.slug===R.slug)||(idIn?products.find(p=>p.id===idIn):null)||null;
+    if(!out.match){if(!R.name)out.errors.push('name is required for a new product');if(R.price==null&&!out.errors.some(e=>/price/.test(e)))out.errors.push('price is required for a new product');
+      if(!R.type)R.type=guessType((R.name||'')+' '+get(r,'category'));if(!R.slug)out.errors.push('no web address')}
+    if(R.regular_price!=null&&R.regular_price<=(R.price??out.match?.price??0))delete R.regular_price;
+    if(R.price_max!=null&&R.price_max<(R.price??out.match?.price??0))delete R.price_max;
+    return out})}
+$('#pImport').onclick=()=>{openDrawer(`<header><div><h3>Import products</h3><div class="sub">Add or update many products from a CSV file</div></div><button class="x" data-close aria-label="Close">×</button></header>
+  <section><h4>1. Get the file ready</h4>
+   <p style="margin:0">One product per row. Columns: <b>name</b> and <b>price</b> are required for new products. Optional: slug, type, category, regular_price (was price), price_max, sizes, description, images, model_url, active.
+   Lists (sizes, images) use <b>|</b> between items. Images are full https:// links. Exports from WooCommerce-style stores (price_gbp, regular_price_gbp, short_description…) are understood too.</p>
+   <div class="tools"><button class="btn ghost sm" type="button" id="csvTpl">Download template</button><button class="btn ghost sm" type="button" id="csvCur">Download current products</button></div></section>
+  <section><h4>2. Choose the file</h4><label class="drop" id="csvDrop"><input type="file" accept=".csv,text/csv" hidden id="csvIn"><span>Choose a CSV file<br><small class="hint">or drop it here</small></span></label>
+   <label class="check"><input type="checkbox" id="csvNew" checked> Add products that aren’t in the shop yet</label>
+   <label class="check"><input type="checkbox" id="csvUpd"> Update products that already exist (matched by web address), using only the columns filled in</label></section>
+  <section id="csvPrev" hidden></section>
+  <div class="actions"><button class="btn" id="csvGo" disabled>Import</button><span class="sub" id="csvSum"></span></div>`,true);
+  let parsed=[];
+  const preview=()=>{const nw=$('#csvNew').checked,up=$('#csvUpd').checked;
+    parsed.forEach(x=>x.action=x.errors.length?'error':x.match?(up?'update':'skip'):(nw?'new':'skip'));
+    const n=a=>parsed.filter(x=>x.action===a).length;$('#csvSum').textContent=`${n('new')} new · ${n('update')} to update · ${n('skip')} skipped · ${n('error')} with problems`;
+    $('#csvGo').disabled=!(n('new')+n('update'));
+    $('#csvPrev').hidden=false;$('#csvPrev').innerHTML=`<h4>3. Check before importing</h4><div style="overflow:auto;max-height:360px;border:1px solid var(--rule);border-radius:12px"><table><thead><tr><th>Row</th><th>Product</th><th class="num">Price</th><th>Result</th></tr></thead><tbody>${parsed.slice(0,300).map(x=>`
+     <tr><td class="sub">${x.line}</td><td>${esc(x.row.name||x.match?.name||x.row.slug)}<div class="sub">${esc(TYPES[x.row.type||x.match?.type]||'')}${x.row.images?` · ${x.row.images.length} photo(s)`:''}</div></td><td class="num">${x.row.price!=null?gbp(x.row.price):x.match?gbp(x.match.price):''}</td>
+     <td>${x.action==='error'?`<span class="pill off">Problem</span><div class="sub">${esc(x.errors.join('; '))}</div>`:x.action==='new'?'<span class="pill live">New</span>':x.action==='update'?'<span class="pill new">Update</span>':'<span class="pill">Skip</span>'}</td></tr>`).join('')}</tbody></table></div>
+     ${parsed.length>300?`<p class="sub" style="margin:0">Showing the first 300 of ${parsed.length} rows.</p>`:''}`};
+  const load=async file=>{if(!file)return;try{const rows=parseCSV(await file.text());if(rows.length<2)throw new Error('The file has no product rows.');
+      parsed=csvToProducts(rows);const seen={};parsed.forEach(x=>{if(!x.errors.length&&seen[x.row.slug])x.errors.push(`same web address as row ${seen[x.row.slug]}`);seen[x.row.slug]=seen[x.row.slug]||x.line});
+      $('#csvDrop span').innerHTML=`${esc(file.name)}<br><small class="hint">${parsed.length} rows · choose another file to replace</small>`;preview()}
+    catch(err){toast(err.message);parsed=[];$('#csvPrev').hidden=true;$('#csvGo').disabled=true}};
+  $('#csvIn').onchange=e=>load(e.target.files[0]);const dz=$('#csvDrop');
+  ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+  dz.addEventListener('drop',e=>load(e.dataTransfer.files[0]));$('#csvNew').onchange=()=>parsed.length&&preview();$('#csvUpd').onchange=()=>parsed.length&&preview();
+  $('#csvTpl').onclick=()=>csv([{slug:'',name:'Harper Velvet Ottoman Bed',type:'ottoman',category:'Beds',price:'449',regular_price:'599',price_max:'649',sizes:'Double | King | Super King',description:'Gas-lift ottoman storage.\nHandmade in the UK.',images:'https://example.com/harper-1.jpg | https://example.com/harper-2.jpg',model_url:'',active:'yes'}],'furniturekraze-products-template.csv');
+  $('#csvCur').onclick=()=>exportProducts();
+  $('#csvGo').onclick=async()=>{const btn=$('#csvGo');btn.disabled=true;const todo=parsed.filter(x=>x.action==='new'||x.action==='update');let done=0,failed=[];
+    const build=x=>{const row={...x.row},M=x.match,S=M&&STATIC[M.id];if(x.attrs){const base=(M&&M.attributes)||(S&&S.a)||{};const merged={...base,...x.attrs};if(!M||JSON.stringify(merged)!==JSON.stringify(base))row.attributes=merged}
+      if(M){if(row.images&&row.images.join('|')===currentImages(M).map(absURL).join('|'))delete row.images;
+        if(row.price_max!=null&&M.price_max==null&&S&&S.hi===row.price_max)delete row.price_max}
+      if(x.action==='new'){row.active=row.active!==false;row.is_deleted=false;row.description=row.description||'';if(!row.images)row.images=[]}return row};
+    const step=()=>{btn.textContent=`Importing ${done}/${todo.length}…`};step();
+    const news=todo.filter(x=>x.action==='new');
+    for(let i=0;i<news.length;i+=50){const chunk=news.slice(i,i+50);const {data,error}=await sb.from('products').insert(chunk.map(build)).select();
+      if(error){for(const x of chunk){const r=await sb.from('products').insert(build(x)).select().single();if(r.error)failed.push(`row ${x.line}: ${r.error.message}`);else products.unshift(r.data);done++;step()}}
+      else{products.unshift(...data);done+=chunk.length;step()}}
+    const ups=todo.filter(x=>x.action==='update');
+    for(let i=0;i<ups.length;i+=8){await Promise.all(ups.slice(i,i+8).map(async x=>{const row=build(x);delete row.slug;
+      const r=await sb.from('products').update(row).eq('id',x.match.id).select().single();if(r.error)failed.push(`row ${x.line}: ${r.error.message}`);else Object.assign(x.match,r.data);done++;step()}))}
+    renderProducts();btn.textContent='Import';
+    if(failed.length){$('#csvSum').textContent=`${todo.length-failed.length} imported, ${failed.length} failed: ${failed.slice(0,3).join(' · ')}`;toast('Some rows failed, see the list')}
+    else{closeDrawer();toast(`${todo.length} product(s) imported. The shop updates within about a minute.`)}}};
+const absURL=u=>/^https?:/.test(u)?u:/^assets\//.test(u)?new URL('../'+u,location.href).href:IMG_BASE+u;
+function exportProducts(){const list=products.filter(p=>!p.is_deleted);if(!list.length)return toast('Nothing to export');
+  csv(list.map(p=>{const S=STATIC[p.id];const a=p.attributes||(S&&S.a)||{};return{slug:p.slug,name:p.name,type:p.type,category:p.category||'',price:p.price,regular_price:p.regular_price??'',
+    price_max:p.price_max??(S&&S.hi>S.p?S.hi:''),sizes:(a.Size||[]).join(' | '),description:p.description||'',images:currentImages(p).map(absURL).join(' | '),model_url:p.model_url||'',active:p.active?'yes':'no'}}),'furniturekraze-products.csv')}
+$('#pExport').onclick=exportProducts;
 
 /* ---------- swatches ---------- */
 function renderSwatches(){const st=$('#swStatus').value;const list=swatches.filter(s=>!st||s.status===st);
