@@ -52,3 +52,8 @@ swatch_requests, promo_codes, reviews, site_settings, admins. Row level security
 live content; everything else needs a user listed in `admins`. Storage bucket `media` holds uploaded photos and models.
 
 Schema changes: add a file to `supabase/migrations/`, then `supabase db push --remote` (needs `SUPABASE_DB_PASSWORD`).
+
+## Before every deploy
+
+Run `node build/version-assets.js`. It stamps each page's CSS/JS links with a content hash (`fk.css?v=…`) so visitors' browsers
+load the new files straight away instead of a cached copy (assets are cached for an hour).

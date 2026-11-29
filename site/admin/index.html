@@ -271,7 +271,7 @@ let orders=[],subs=[],products=[],swatches=[],promos=[],reviews=[],settings={};
 let STATIC={},IMG_BASE='https://bargainbedstore.com/wp-content/uploads/';
 
 /* built-in catalogue (photos, sizes, 3D models the site was generated with) */
-const staticReady=fetch('../assets/fk-data.js').then(r=>r.text()).then(src=>{
+const staticReady=fetch('../assets/fk-data.js?v=e7b9f71e').then(r=>r.text()).then(src=>{
   const out=new Function('window',src+';return {CATALOG,IMG_BASE};')({});IMG_BASE=out.IMG_BASE;
   out.CATALOG.forEach(p=>STATIC[p.i]=p)}).catch(()=>{});
 const imgURL=u=>!u?'':/^https?:/.test(u)?u:/^assets\//.test(u)?'../'+u:IMG_BASE+u;
