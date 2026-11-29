@@ -22,16 +22,33 @@ Static storefront for FurnitureKraze (beds, mattresses, storage), with 3D/AR pro
 
 Double-click `site/START-SITE.bat` (3D models will not load over `file://`).
 
+## Admin panel
+
+https://furniturekraze.vercel.app/admin/ (login details are in the git-ignored `.env.local`).
+
+| Tab | What it controls |
+|---|---|
+| Orders | Order requests from the bag: status, notes, CSV export |
+| Products | Add, edit, hide or archive products; photos (uploaded to Supabase Storage), sizes, prices, sale prices, 3D models (.glb) |
+| Swatches | Free fabric swatch requests from product pages |
+| Promo codes | Codes customers type in the bag (checked privately by `check_promo()`) |
+| Reviews | Home page reviews; the section hides when none are live |
+| Subscribers | Newsletter sign-ups, CSV export |
+| Settings | Announcement bar messages, admin password |
+
+## How live data reaches the shop
+
+1. Every page loads `assets/fk-data.js` (the built-in catalogue the pages were generated from), then `assets/fk-live.js`.
+2. `fk-live.js` fetches `/api/storefront` (a Vercel function, edge-cached 15s) which calls the Supabase `storefront()` function,
+   merges it into the catalogue (prices, names, photos, hidden items, new products), updates the product page,
+   then starts `fk-engine.js` and `fk-ui.js`. If the API is unreachable it uses the last saved copy, then the built-in catalogue.
+3. Products added in the admin have no generated page; they use `products/item.html?s=<slug>`.
+4. In `products`, the `images`, `attributes`, `model_url` and `price_max` columns are null when the built-in value is used.
+
 ## Supabase
 
-Tables (all with row level security):
+Project `furniturekraze` (ref `ctjyzqxsdtmnydxbfqqr`, London). Tables: products, orders, newsletter_subscribers,
+swatch_requests, promo_codes, reviews, site_settings, admins. Row level security: the public can only submit forms and read
+live content; everything else needs a user listed in `admins`. Storage bucket `media` holds uploaded photos and models.
 
-- `products` – public read. Mirror of the catalogue; the site still reads `fk-data.js`.
-- `newsletter_subscribers` – public insert only (footer form).
-- `orders` – public insert only (checkout "order request" form). Payment is taken by phone for now.
-
-Browse sign-ups and orders in the dashboard Table Editor:
-https://supabase.com/dashboard/project/ctjyzqxsdtmnydxbfqqr/editor
-
-Schema changes: add a file to `supabase/migrations/`, then
-`supabase db push --remote` (needs `SUPABASE_DB_PASSWORD` from `.env.local`).
+Schema changes: add a file to `supabase/migrations/`, then `supabase db push --remote` (needs `SUPABASE_DB_PASSWORD`).

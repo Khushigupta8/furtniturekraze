@@ -3,14 +3,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGE=document.body.dataset.page||'';
 const CAT_PAGES={all:'shop.html',divan:'divan-beds.html',ottoman:'ottoman-beds.html',upholstered:'upholstered-beds.html',wingback:'wingback-beds.html',sleigh:'sleigh-beds.html',mattress:'mattresses.html',box:'storage-boxes.html',pet:'pet-beds.html',headboard:'headboards.html',care:'bed-care.html'};
-const purl=p=>ROOT+'products/'+p.s+'.html';
+const purl=p=>p.dyn?ROOT+'products/item.html?s='+encodeURIComponent(p.s):ROOT+'products/'+p.s+'.html';
 const curl=g=>ROOT+(CAT_PAGES[g]||'shop.html');
 const byId=id=>CATALOG.find(p=>p.i===id);
 const bySlug=s=>CATALOG.find(p=>p.s===s);
 const groupOf=t=>(GROUPS.find(g=>g[2]&&g[2].includes(t))||GROUPS[0])[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* photos: our own small WebP copies (s 480px, m 960px, l 1500px), falling back to the store's files */
-const pimg=(p,i=0,sz='s')=>{if(!p.im.length)return null;i=Math.min(i,p.im.length-1);return p.lc>i?ROOT+'assets/p/'+p.i+'-'+i+'-'+sz+'.webp':IMG_BASE+p.im[i]};
+const pimg=(p,i=0,sz='s')=>{if(!p.im.length)return null;i=Math.min(i,p.im.length-1);const u=p.im[i];return p.lc>i?ROOT+'assets/p/'+p.i+'-'+i+'-'+sz+'.webp':/^https?:/.test(u)?u:/^assets\//.test(u)?ROOT+u:IMG_BASE+u};
 const pfull=(p,i=0)=>pimg(p,i,'l');
 function toast(t){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -19,8 +19,8 @@ const SB={url:'https://ctjyzqxsdtmnydxbfqqr.supabase.co',key:'sb_publishable_Xi_
 function sbInsert(table,row){return fetch(SB.url+'/rest/v1/'+table,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)})}
 
 /* ---------- announcement, split headings, reveal ---------- */
-(()=>{const el=$('#marquee');if(!el)return;const items=['Black Friday, up to 15% off beds','Free UK doorstep delivery','Handmade in the UK, made to order','3-year warranty on every frame','Up to 6 free fabric swatches','Pay later with Klarna','Old bed recycling available'];
- el.innerHTML=[...items,...items].map(t=>`<span>${t}</span>`).join('')})();
+(()=>{const el=$('#marquee');if(!el)return;const live=window.FK_SETTINGS&&Array.isArray(FK_SETTINGS.announcements)?FK_SETTINGS.announcements.filter(Boolean):null;if(live&&!live.length){const bar=el.closest('.announce');if(bar)bar.hidden=true;return}const items=live||['Black Friday, up to 15% off beds','Free UK doorstep delivery','Handmade in the UK, made to order','3-year warranty on every frame','Up to 6 free fabric swatches','Pay later with Klarna','Old bed recycling available'];
+ el.innerHTML=[...items,...items].map(t=>`<span>${esc(t)}</span>`).join('')})();
 $$('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(' ');return}const o=document.createElement('span');o.className='w';const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i++);o.append(s);frag.append(o)});c.replaceWith(frag)}else walk(c)})};walk(h);h.classList.add('split')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
 function observe(root=document){root.querySelectorAll('[data-reveal],[data-split]').forEach(el=>io.observe(el))}
@@ -54,7 +54,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- bag ---------- */
-let bag=store.get('fk-bag',[]).filter(b=>b&&byId(b.id));let promo=store.get('fk-promo',0);
+let bag=store.get('fk-bag',[]).filter(b=>b&&byId(b.id));let promo=store.get('fk-promo',0),promoCode=store.get('fk-promo-code','');if(promo&&!promoCode){promo=0;store.set('fk-promo',0)}
 function saveBag(){store.set('fk-bag',bag)}
 function bagCount(bump){const n=bag.reduce((s,b)=>s+b.q,0);const el=$('#bagCount');el.textContent=n;el.classList.toggle('on',n>0);if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 function addToBag(p,sel,q){const price=sel._price!=null?sel._price:priceFor(p,sel);const key=[p.i,sel.size,sel.color,sel.headboard,sel.storage,(sel.extra||[]).join(';')].join('|');const ex=bag.find(b=>b.key===key);if(ex)ex.q+=q;else bag.push({key,id:p.i,sel,q,price});saveBag();bagCount(true);renderBag();toast(`${p.n} added to your bag`)}
@@ -62,12 +62,12 @@ function renderBag(){
   if(!bag.length){$('#dItems').innerHTML='<div class="d-empty"><p style="font:400 1.7rem var(--serif);color:var(--ink);margin-bottom:8px">Your bag is empty</p><p>Find a bed you love and it will appear here.</p></div>';$('#dFoot').innerHTML=`<a class="btn" href="${ROOT}shop.html" style="justify-content:center">Browse the collection</a>`;return}
   $('#dItems').innerHTML=bag.map((b,i)=>{const p=byId(b.id);const src=p.im.length?pimg(p):(HAS3D?renderThumb(p):'');return `<div class="d-item"><a href="${purl(p)}"><img src="${src}" alt=""></a><div><h4><a href="${purl(p)}" style="text-decoration:none">${esc(p.n)}</a></h4><small>${(b.sel.extra&&b.sel.extra.length?b.sel.extra:[b.sel.size,b.sel.color,b.sel.headboard,b.sel.storage].filter(Boolean)).map(esc).join(' · ')}</small><div class="qty"><button data-dq="${i}" data-d="-1" aria-label="Decrease">−</button><output>${b.q}</output><button data-dq="${i}" data-d="1" aria-label="Increase">+</button></div></div><div style="text-align:right;display:grid;gap:8px;align-content:space-between"><b style="font-weight:500">${money(b.price*b.q)}</b><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
   const sub=bag.reduce((s,b)=>s+b.price*b.q,0),disc=sub*promo;
-  $('#dFoot').innerHTML=`<div class="promo"><input id="promoIn" placeholder="Promo code (try SUMMER15)" aria-label="Promo code"><button class="btn ghost sm" id="promoBtn">Apply</button></div>
-   <div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>${promo?`<div class="row" style="color:var(--sale)"><span>Promo −15%</span><span>−${money(disc)}</span></div>`:''}<div class="row"><span>Delivery</span><span style="color:var(--ok)">Free</span></div>
+  $('#dFoot').innerHTML=`<div class="promo"><input id="promoIn" placeholder="Promo code" aria-label="Promo code"><button class="btn ghost sm" id="promoBtn">Apply</button></div>
+   <div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>${promo?`<div class="row" style="color:var(--sale)"><span>Promo ${esc(promoCode)} −${Math.round(promo*100)}%</span><span>−${money(disc)}</span></div>`:''}<div class="row"><span>Delivery</span><span style="color:var(--ok)">Free</span></div>
    <div class="row total"><span>Total</span><span>${money(sub-disc)}</span></div><p class="klarna">or 3 interest-free payments of ${money((sub-disc)/3)} with <b>Klarna.</b></p><button class="btn gold" id="checkout" style="justify-content:center">Checkout</button>`;
 }
 $('#dItems').addEventListener('click',e=>{const d=e.target.closest('[data-dq]');if(d){const b=bag[+d.dataset.dq];b.q=Math.max(1,b.q+ +d.dataset.d)}const r=e.target.closest('[data-rm]');if(r)bag.splice(+r.dataset.rm,1);if(d||r){saveBag();bagCount();renderBag()}});
-$('#dFoot').addEventListener('click',e=>{if(e.target.id==='promoBtn'){const v=$('#promoIn').value.trim().toUpperCase();if(v==='SUMMER15'||v==='BLACKFRIDAY'){promo=.15;store.set('fk-promo',promo);toast('Promo applied, 15% off');renderBag()}else toast('That code isn’t valid')}if(e.target.id==='checkout')renderCheckout();if(e.target.id==='coBack')renderBag()});
+$('#dFoot').addEventListener('click',e=>{if(e.target.id==='promoBtn'){const v=$('#promoIn').value.trim().toUpperCase();if(!v)return;e.target.disabled=true;fetch(SB.url+'/rest/v1/rpc/check_promo',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:v})}).then(r=>r.ok?r.json():null).then(pct=>{if(pct>0){promo=pct/100;promoCode=v;store.set('fk-promo',promo);store.set('fk-promo-code',v);toast(`Promo applied, ${pct}% off`);renderBag()}else{e.target.disabled=false;toast('That code isn’t valid')}}).catch(()=>{e.target.disabled=false;toast('Couldn’t check that code, please try again')})}if(e.target.id==='checkout')renderCheckout();if(e.target.id==='coBack')renderBag()});
 function renderCheckout(){const sub=bag.reduce((s,b)=>s+b.price*b.q,0),disc=sub*promo;
   $('#dFoot').innerHTML=`<form class="co-form" id="coForm"><p class="co-note">Send us your order and we’ll call to confirm delivery and take payment. Total <b>${money(sub-disc)}</b></p>
    <input name="customer_name" required maxlength="200" autocomplete="name" placeholder="Full name" aria-label="Full name">
@@ -79,8 +79,8 @@ function renderCheckout(){const sub=bag.reduce((s,b)=>s+b.price*b.q,0),disc=sub*
   $('#coForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('.btn');const d=Object.fromEntries(new FormData(f));
    const items=bag.map(b=>{const p=byId(b.id);return{id:b.id,name:p?p.n:'',options:b.sel,qty:b.q,price:b.price}});
    const id=(crypto.randomUUID&&crypto.randomUUID())||undefined;btn.disabled=true;btn.textContent='Sending…';
-   try{const r=await sbInsert('orders',{...(id?{id}:{}),...d,items,promo_code:promo?'15%':null,subtotal:+sub.toFixed(2),discount:+disc.toFixed(2),total:+(sub-disc).toFixed(2)});
-    if(!r.ok)throw new Error(r.status);bag.length=0;saveBag();bagCount();promo=0;store.set('fk-promo',0);
+   try{const r=await sbInsert('orders',{...(id?{id}:{}),...d,items,promo_code:promo?promoCode:null,subtotal:+sub.toFixed(2),discount:+disc.toFixed(2),total:+(sub-disc).toFixed(2)});
+    if(!r.ok)throw new Error(r.status);bag.length=0;saveBag();bagCount();promo=0;promoCode='';store.set('fk-promo',0);store.set('fk-promo-code','');
     $('#dItems').innerHTML=`<div class="d-empty"><p style="font:400 1.7rem var(--serif);color:var(--ink);margin-bottom:8px">Thank you, ${esc(d.customer_name.split(' ')[0])}</p><p>Your order request is in${id?' (ref '+id.slice(0,8).toUpperCase()+')':''}. We’ll be in touch within one working day to confirm.</p></div>`;
     $('#dFoot').innerHTML=`<a class="btn" href="${ROOT}shop.html" style="justify-content:center">Keep browsing</a>`}
    catch(err){btn.disabled=false;btn.textContent='Place order request';toast('Sorry, that didn’t go through. Please try again')}})}
@@ -105,6 +105,26 @@ $('#menuBtn').onclick=()=>setMenu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('#nav,#menuBtn'))setMenu(false)});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 $('#newsForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),email=f.querySelector('input').value.trim();b.disabled=true;try{const r=await sbInsert('newsletter_subscribers',{email,source:location.pathname});if(r.ok||r.status===409){f.reset();toast(r.ok?'Thanks, you’re on the list':'You’re already on the list')}else toast('Sorry, that didn’t go through. Please try again')}catch(err){toast('Sorry, that didn’t go through. Please try again')}b.disabled=false});
+
+/* ---------- free fabric swatches (requests land in the admin panel) ---------- */
+function openSwatch(p,cur){const cols=colorsFor(p);if(!cols.length)return;let dlg=$('#swDlg');if(dlg)dlg.remove();
+  dlg=document.createElement('dialog');dlg.id='swDlg';dlg.className='sw-dlg';
+  dlg.innerHTML=`<form method="dialog" class="sw-form"><header><h3>Free fabric swatches</h3><button type="button" class="x" data-x aria-label="Close">×</button></header>
+   <p class="sw-note">Choose up to 6 fabrics for the <b>${esc(p.n)}</b>. We post them free within the UK.</p>
+   <div class="sw-pick">${cols.map(c=>`<label><input type="checkbox" name="f" value="${esc(c)}" ${c===cur?'checked':''}><span class="sw" style="--c:${FABRICS[c]}"></span>${esc(c)}</label>`).join('')}</div>
+   <input name="name" required maxlength="200" autocomplete="name" placeholder="Full name" aria-label="Full name">
+   <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address" aria-label="Email address">
+   <textarea name="address" required maxlength="1000" rows="2" autocomplete="street-address" placeholder="Postal address" aria-label="Postal address"></textarea>
+   <input name="postcode" required maxlength="12" autocomplete="postal-code" placeholder="Postcode" aria-label="Postcode">
+   <button class="btn gold" value="send" style="justify-content:center">Send my swatches</button></form>`;
+  document.body.append(dlg);dlg.showModal();
+  dlg.querySelector('[data-x]').onclick=()=>dlg.close();dlg.addEventListener('close',()=>dlg.remove());
+  dlg.querySelector('.sw-pick').addEventListener('change',e=>{const on=dlg.querySelectorAll('[name=f]:checked');if(on.length>6){e.target.checked=false;toast('Up to 6 swatches per order')}});
+  dlg.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fabrics=[...f.querySelectorAll('[name=f]:checked')].map(x=>x.value);
+   if(!fabrics.length)return toast('Pick at least one fabric');const btn=f.querySelector('.btn');btn.disabled=true;btn.textContent='Sending…';
+   try{const r=await sbInsert('swatch_requests',{name:f.name.value.trim(),email:f.email.value.trim(),address:f.address.value.trim(),postcode:f.postcode.value.trim(),product_slug:p.s,product_name:p.n,fabrics});
+    if(!r.ok)throw new Error(r.status);dlg.close();toast('Thanks, your swatches are on the way')}
+   catch(err){btn.disabled=false;btn.textContent='Send my swatches';toast('Sorry, that didn’t go through. Please try again')}})}
 
 /* ---------- AR + camera preview (shared) ---------- */
 let mvReady=null;
@@ -243,10 +263,10 @@ pages.home=()=>{
    const tick=t=>{const dt=t-last;last=t;if(!mobile()){if(!drag){idle+=dt;if(idle>3500&&!reduce){target-=step;idle=0}}else idle=0;rot+=(target-rot)*.08;ringEl.style.transform=`translateZ(calc(var(--R) * -1)) rotateY(${rot}deg)`;
     const front=((Math.round(-rot/step)%N)+N)%N;cards.forEach((c,i)=>c.classList.toggle('dim',i!==front))}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
   // reviews + fabric strip
-  (()=>{const R=[['The ottoman has swallowed every spare duvet we own and the velvet looks even better than the photos.','Sarah T.','Athens Ottoman Bed · Plush Steel'],['Being able to spin the bed and see it in our room on my phone made the decision so easy.','James R.','Wingback Bed · Teddy Cream'],['Arrived on the day promised, assembled in minutes, and the mattress is the best sleep I have had in years.','Priya K.','Luma 3000 Pocket Mattress']];
+  (()=>{const R=window.FK_REVIEWS||[];if(!R.length){const sec=$('#quote')&&$('#quote').closest('section');if(sec)sec.hidden=true}else{
    let i=0;const dots=$('#rvDots');dots.innerHTML=R.map((_,j)=>`<button aria-label="Review ${j+1}"></button>`).join('');
    const show=j=>{i=j;const q=$('#quote');q.classList.add('out');setTimeout(()=>{q.textContent='“'+R[i][0]+'”';$('#whoN').textContent=R[i][1];$('#whoP').textContent=R[i][2];$('#whoI').textContent=R[i][1][0];q.classList.remove('out')},300);[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))};
-   dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});show(0);setInterval(()=>show((i+1)%R.length),6000);
+   dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});show(0);if(R.length>1)setInterval(()=>show((i+1)%R.length),6000)}
    const ranges=['Plush','Crush','Lusso','Maurice','Naples','Teddy','Tipton','Marble','Wool'];const col={Plush:'#7d8790',Crush:'#b9bcc0',Lusso:'#a38f7d',Maurice:'#2f6b6a',Naples:'#e9dfcb',Teddy:'#f0e8da',Tipton:'#c9b593',Marble:'#cbbca5',Wool:'#6f777e'};
    $('#fabricStrip').innerHTML=[...ranges,...ranges,...ranges,...ranges].map(r=>`<span style="--c:${col[r]}">${r}</span>`).join('')})();
   if(!HAS3D){$('#heroCanvas').innerHTML=`<img src="${LOCAL.hero}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;return}
@@ -327,7 +347,7 @@ pages.product=()=>{
     ['Firmness','Springs','Depth'].forEach(k=>{if(p.a[k])h+=`<div class="opt"><div class="opt-label">${k} <span>${esc(p.a[k].join(', '))}</span></div></div>`});
     $('#mOpts').innerHTML=h;updatePrice();renderSpecs()}
   function updatePrice(){const v=priceFor(p,sel);const was=p.r?p.r+(v-p.p):0;$('#mPrice').innerHTML=`<b>${money(v)}</b>${was>v?`<s>${money(was)}</s><span class="save">Save ${money(was-v)}</span>`:''}`;$('#mKlarna').innerHTML=`or 3 interest-free payments of ${money(v/3)} with <b>Klarna.</b>`;$('#sbPrice').textContent=money(v)}
-  $('#mOpts').addEventListener('click',e=>{if(e.target.id==='swatchBtn'){toast('Swatch request isn’t connected in this mockup');return}const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k;sel[k]=b.dataset.v;if(k==='color')tinted=true;b.parentElement.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const l=$(`[data-l="${k}"]`);if(l)l.textContent=sel[k];updatePrice();renderSpecs();refreshModel()});
+  $('#mOpts').addEventListener('click',e=>{if(e.target.id==='swatchBtn'){openSwatch(p,sel.color);return}const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k;sel[k]=b.dataset.v;if(k==='color')tinted=true;b.parentElement.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));const l=$(`[data-l="${k}"]`);if(l)l.textContent=sel[k];updatePrice();renderSpecs();refreshModel()});
   $('#mOpts').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){sel[k]=e.target.value;updatePrice()}});
   $('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);$('#qVal').textContent=qty};$('#qPlus').onclick=()=>{qty++;$('#qVal').textContent=qty};
   const doAdd=()=>{if(conf){if(conf.nudge())return;$('#bbcNotice').hidden=true;addToBag(p,{...sel,extra:conf.summary(),_price:conf.calc().total},qty)}else addToBag(p,{...sel},qty)};
@@ -353,7 +373,7 @@ pages.product=()=>{
       mStage.paused=false;refreshModel(true);requestAnimationFrame(()=>mStage.resize())}
     if(t==='ar')prepareAR();
   }
-  const GLB=p.g?ROOT+p.g:null;let spinMV=null,tinted=false;const fabricHex=()=>tinted&&sel.color?FABRICS[sel.color]:null;const REF=FABRICS[(SPEC[p.s]||{}).col]||null;
+  const GLB=p.g?(/^https?:/.test(p.g)?p.g:ROOT+p.g):null;let spinMV=null,tinted=false;const fabricHex=()=>tinted&&sel.color?FABRICS[sel.color]:null;const REF=FABRICS[(SPEC[p.s]||{}).col]||null;
   if(!GLB){$('#illNote').hidden=false;$('#arIll').hidden=false}
   function spinWithGLB(){
     if(!spinMV){spinMV=document.createElement('model-viewer');['camera-controls','auto-rotate'].forEach(a=>spinMV.setAttribute(a,''));spinMV.setAttribute('shadow-intensity','1.05');spinMV.setAttribute('shadow-softness','0.9');spinMV.setAttribute('exposure','1.0');spinMV.setAttribute('camera-orbit','38deg 74deg auto');spinMV.setAttribute('min-camera-orbit','auto 45deg auto');spinMV.setAttribute('max-camera-orbit','auto 88deg auto');spinMV.setAttribute('field-of-view','28deg');spinMV.setAttribute('auto-rotate-delay','0');spinMV.setAttribute('interaction-prompt','none');spinMV.setAttribute('touch-action','pan-y');spinMV.setAttribute('rotation-per-second','24deg');spinMV.style.cssText='width:100%;height:100%;background:transparent';
