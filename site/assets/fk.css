@@ -898,3 +898,14 @@ nav.main>a,nav.main .dd>a{font-size:.93rem;font-weight:500}
 .sw-pick label{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
 .sw-pick .sw{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002;flex:none}
 .sw-form input:not([type=checkbox]),.sw-form textarea{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--rule);padding:11px 16px;background:#fff;font:inherit;color:var(--ink);resize:vertical}
+/* ---------- brand logo (monogram + wordmark images) ---------- */
+.wordmark{gap:12px}
+.wordmark img.wm-mark{height:38px;width:auto}
+.wordmark img.wm-word{height:22px;width:auto}
+.wordmark:hover img.wm-mark{transform:translateY(-1px) scale(1.04)}
+.wordmark:hover img.wm-word{transform:none}
+.fgrid .wordmark img.wm-mark{height:42px}
+.fgrid .wordmark img.wm-word{height:24px}
+@media (max-width:1060px){.wordmark{gap:10px}.wordmark img.wm-mark{height:32px}.wordmark img.wm-word{height:19px}}
+@media (max-width:640px){.wordmark{gap:8px}.wordmark img.wm-mark{height:28px}.wordmark img.wm-word{height:16px}}
+@media (max-width:360px){.mast .wordmark img.wm-word{height:14px}}
