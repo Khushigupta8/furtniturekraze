@@ -1,0 +1,656 @@
+{
+ "updated": "2026-12-04",
+ "pages": [
+  {
+   "path": "bed-care.html",
+   "priority": 0.8
+  },
+  {
+   "path": "divan-beds.html",
+   "priority": 0.8
+  },
+  {
+   "path": "headboards.html",
+   "priority": 0.8
+  },
+  {
+   "path": "help.html",
+   "priority": 0.8
+  },
+  {
+   "path": "",
+   "priority": 1
+  },
+  {
+   "path": "lookbook.html",
+   "priority": 0.8
+  },
+  {
+   "path": "mattresses.html",
+   "priority": 0.8
+  },
+  {
+   "path": "ottoman-beds.html",
+   "priority": 0.8
+  },
+  {
+   "path": "pet-beds.html",
+   "priority": 0.8
+  },
+  {
+   "path": "shop.html",
+   "priority": 0.9
+  },
+  {
+   "path": "showroom.html",
+   "priority": 0.8
+  },
+  {
+   "path": "sleigh-beds.html",
+   "priority": 0.8
+  },
+  {
+   "path": "storage-boxes.html",
+   "priority": 0.8
+  },
+  {
+   "path": "studio.html",
+   "priority": 0.8
+  },
+  {
+   "path": "upholstered-beds.html",
+   "priority": 0.8
+  },
+  {
+   "path": "wingback-beds.html",
+   "priority": 0.8
+  }
+ ],
+ "products": [
+  {
+   "path": "products/aerian-wingback-upholstered-storage-bed-frame.html",
+   "id": 45651,
+   "priority": 0.7
+  },
+  {
+   "path": "products/alaska-1000-pocket-mattress.html",
+   "id": 45744,
+   "priority": 0.7
+  },
+  {
+   "path": "products/alias-premium-chesterfield-wingback-bed-frame.html",
+   "id": 45645,
+   "priority": 0.7
+  },
+  {
+   "path": "products/altitude-full-memory-foam-mattress.html",
+   "id": 45750,
+   "priority": 0.7
+  },
+  {
+   "path": "products/ambassador-bed.html",
+   "id": 40016,
+   "priority": 0.7
+  },
+  {
+   "path": "products/anaebella-panel-ottoman-blanket-box.html",
+   "id": 45835,
+   "priority": 0.7
+  },
+  {
+   "path": "products/ariana-wingback-ottoman-storage-bed-frame.html",
+   "id": 45627,
+   "priority": 0.7
+  },
+  {
+   "path": "products/arthur-wingback-storage-bed-frame.html",
+   "id": 45667,
+   "priority": 0.7
+  },
+  {
+   "path": "products/athens-upholstered-bed.html",
+   "id": 40175,
+   "priority": 0.7
+  },
+  {
+   "path": "products/atlanta-divan-bed.html",
+   "id": 43292,
+   "priority": 0.7
+  },
+  {
+   "path": "products/atlantis-orthopaedic-mattress.html",
+   "id": 45762,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bamboo-comfort-mattress-protector.html",
+   "id": 45919,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bamboo-comfort-pillow-protector.html",
+   "id": 45890,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bamboo-mattress-protector.html",
+   "id": 45024,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bargain-beds-cool-gel-1050-mattress.html",
+   "id": 43345,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bargain-beds-encapsulation-3000-mattress.html",
+   "id": 43349,
+   "priority": 0.7
+  },
+  {
+   "path": "products/bargain-beds-pillowtop-3000-mattress.html",
+   "id": 43351,
+   "priority": 0.7
+  },
+  {
+   "path": "products/casablanca-divan-bed.html",
+   "id": 40078,
+   "priority": 0.7
+  },
+  {
+   "path": "products/casablanca-ottoman-bed.html",
+   "id": 40143,
+   "priority": 0.7
+  },
+  {
+   "path": "products/century-upholstered-ottoman-bed.html",
+   "id": 43324,
+   "priority": 0.7
+  },
+  {
+   "path": "products/charlie-designer-wingback-bed-frame-75-tall-headboard.html",
+   "id": 45633,
+   "priority": 0.7
+  },
+  {
+   "path": "products/chesterfield-divan-bed.html",
+   "id": 43274,
+   "priority": 0.7
+  },
+  {
+   "path": "products/chrome-bed.html",
+   "id": 40043,
+   "priority": 0.7
+  },
+  {
+   "path": "products/ciao-upholstered-bed.html",
+   "id": 43297,
+   "priority": 0.7
+  },
+  {
+   "path": "products/cidra-ottoman-bed.html",
+   "id": 40101,
+   "priority": 0.7
+  },
+  {
+   "path": "products/copper-comfort-mattress-protector-2.html",
+   "id": 45921,
+   "priority": 0.7
+  },
+  {
+   "path": "products/copper-comfort-mattress-protector.html",
+   "id": 45031,
+   "priority": 0.7
+  },
+  {
+   "path": "products/copper-comfort-pillow-protector.html",
+   "id": 45894,
+   "priority": 0.7
+  },
+  {
+   "path": "products/cotton-fresh-mattress-protector-2.html",
+   "id": 45923,
+   "priority": 0.7
+  },
+  {
+   "path": "products/cotton-fresh-mattress-protector.html",
+   "id": 45000,
+   "priority": 0.7
+  },
+  {
+   "path": "products/cotton-fresh-pillow-protector.html",
+   "id": 45896,
+   "priority": 0.7
+  },
+  {
+   "path": "products/coverseal-mattress-protector-2.html",
+   "id": 45925,
+   "priority": 0.7
+  },
+  {
+   "path": "products/coverseal-mattress-protector.html",
+   "id": 45018,
+   "priority": 0.7
+  },
+  {
+   "path": "products/daisy-bed-frame-in-single-double-kingsize-superking.html",
+   "id": 45639,
+   "priority": 0.7
+  },
+  {
+   "path": "products/danica-modern-divan-bed-with-footboard-panel.html",
+   "id": 43267,
+   "priority": 0.7
+  },
+  {
+   "path": "products/eden-winged-ambassador-bed.html",
+   "id": 45619,
+   "priority": 0.7
+  },
+  {
+   "path": "products/elena-panel-upholstered-storage-bed-frame.html",
+   "id": 45623,
+   "priority": 0.7
+  },
+  {
+   "path": "products/ellie-chesterfield-sleigh-bed-frame.html",
+   "id": 45655,
+   "priority": 0.7
+  },
+  {
+   "path": "products/elsie-wingback-panel-fabric-platform-bed-frame.html",
+   "id": 45643,
+   "priority": 0.7
+  },
+  {
+   "path": "products/emperor-chesterfield-wingback-bed-frame.html",
+   "id": 45669,
+   "priority": 0.7
+  },
+  {
+   "path": "products/essential-mattress-protector-2.html",
+   "id": 45927,
+   "priority": 0.7
+  },
+  {
+   "path": "products/essential-mattress-protector.html",
+   "id": 44986,
+   "priority": 0.7
+  },
+  {
+   "path": "products/essential-pillow-protector.html",
+   "id": 45898,
+   "priority": 0.7
+  },
+  {
+   "path": "products/evie-white-velvet-bed-frame-tall-75-6ft2-headboard.html",
+   "id": 45631,
+   "priority": 0.7
+  },
+  {
+   "path": "products/glasgow-upholstered-bed.html",
+   "id": 43308,
+   "priority": 0.7
+  },
+  {
+   "path": "products/grace-wingback-bed-frame-with-18-high-base.html",
+   "id": 45617,
+   "priority": 0.7
+  },
+  {
+   "path": "products/grand-curved-wingback-bed-frame-available-with-storage.html",
+   "id": 45671,
+   "priority": 0.7
+  },
+  {
+   "path": "products/grand-quilted-mattress-protector.html",
+   "id": 45037,
+   "priority": 0.7
+  },
+  {
+   "path": "products/grand-quilted-pillow-protector.html",
+   "id": 45900,
+   "priority": 0.7
+  },
+  {
+   "path": "products/hamilton-upholstered-bed.html",
+   "id": 43319,
+   "priority": 0.7
+  },
+  {
+   "path": "products/hempshire-floor-standing-headboard.html",
+   "id": 45850,
+   "priority": 0.7
+  },
+  {
+   "path": "products/imperial-velvet-winged.html",
+   "id": 40060,
+   "priority": 0.7
+  },
+  {
+   "path": "products/jasmine-ottoman-blanket-storage-box.html",
+   "id": 45832,
+   "priority": 0.7
+  },
+  {
+   "path": "products/jenna-divan-bed.html",
+   "id": 43269,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kate-upholstered-bed-frame-with-high-sides.html",
+   "id": 45615,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kensington-1000-pocket-mattress.html",
+   "id": 45097,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kensington-2000-pocket-mattress.html",
+   "id": 45103,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kensington-3000-pocket-mattress.html",
+   "id": 45109,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kings-ambassador-bed-frame.html",
+   "id": 45663,
+   "priority": 0.7
+  },
+  {
+   "path": "products/kingston-divan-bed.html",
+   "id": 40088,
+   "priority": 0.7
+  },
+  {
+   "path": "products/krissy-wingback-bed-frame-a-bedroomking-exclusive.html",
+   "id": 45647,
+   "priority": 0.7
+  },
+  {
+   "path": "products/leicester-upholstered-bed.html",
+   "id": 43313,
+   "priority": 0.7
+  },
+  {
+   "path": "products/leicester-upholstered-ottoman-bed.html",
+   "id": 43330,
+   "priority": 0.7
+  },
+  {
+   "path": "products/lisbon-upholstered-ottoman-bed.html",
+   "id": 40171,
+   "priority": 0.7
+  },
+  {
+   "path": "products/lucifer-high-end-bed-frame-pictured-with-tall-90-7ft5-headboard.html",
+   "id": 45621,
+   "priority": 0.7
+  },
+  {
+   "path": "products/luma-3000-pocket-mattress.html",
+   "id": 45768,
+   "priority": 0.7
+  },
+  {
+   "path": "products/luxora-2000-pocket-mattress.html",
+   "id": 45756,
+   "priority": 0.7
+  },
+  {
+   "path": "products/marina-grandeur-wingback-bed-frame.html",
+   "id": 45665,
+   "priority": 0.7
+  },
+  {
+   "path": "products/maya-luxury-upholstered-tall-headboard-bed-frame.html",
+   "id": 45635,
+   "priority": 0.7
+  },
+  {
+   "path": "products/meadow-art-deco-bed-frame.html",
+   "id": 45657,
+   "priority": 0.7
+  },
+  {
+   "path": "products/miami-luxury-pet-divan-bed-with-matching-headboard.html",
+   "id": 45817,
+   "priority": 0.7
+  },
+  {
+   "path": "products/midnight-royal-ambassador-low-bed-frame.html",
+   "id": 45661,
+   "priority": 0.7
+  },
+  {
+   "path": "products/new-jersey-wingback-ambassador-low-bed-frame.html",
+   "id": 39544,
+   "priority": 0.7
+  },
+  {
+   "path": "products/nightingale-ambassador-bed-frame.html",
+   "id": 45649,
+   "priority": 0.7
+  },
+  {
+   "path": "products/nordic-ottoman-storage-box.html",
+   "id": 45839,
+   "priority": 0.7
+  },
+  {
+   "path": "products/odaline-ottoman-storage-bed-frame-luxury-design.html",
+   "id": 45629,
+   "priority": 0.7
+  },
+  {
+   "path": "products/olivia-ottoman-blanket-storage-box.html",
+   "id": 45841,
+   "priority": 0.7
+  },
+  {
+   "path": "products/oslo-sleigh-bed-frame.html",
+   "id": 45659,
+   "priority": 0.7
+  },
+  {
+   "path": "products/ottoman-bed.html",
+   "id": 40041,
+   "priority": 0.7
+  },
+  {
+   "path": "products/paris-orthopaedic-extra-firm-mattress.html",
+   "id": 45090,
+   "priority": 0.7
+  },
+  {
+   "path": "products/paris-orthopaedic-mattress.html",
+   "id": 45083,
+   "priority": 0.7
+  },
+  {
+   "path": "products/pet-bed-mattress-set.html",
+   "id": 45064,
+   "priority": 0.7
+  },
+  {
+   "path": "products/platinum-3500-pocket-gel-mattress.html",
+   "id": 45127,
+   "priority": 0.7
+  },
+  {
+   "path": "products/platinum-ultra-2500-pocket-gel-mattress.html",
+   "id": 45133,
+   "priority": 0.7
+  },
+  {
+   "path": "products/premium-mattress-protector.html",
+   "id": 45044,
+   "priority": 0.7
+  },
+  {
+   "path": "products/premium-montgomery-luxury-pet-divan-bed-with-headboard.html",
+   "id": 45814,
+   "priority": 0.7
+  },
+  {
+   "path": "products/premium-ottoman-storage-box.html",
+   "id": 45837,
+   "priority": 0.7
+  },
+  {
+   "path": "products/prime-3000-pocket-gel-mattress.html",
+   "id": 45115,
+   "priority": 0.7
+  },
+  {
+   "path": "products/prime-heated-mattress.html",
+   "id": 45136,
+   "priority": 0.7
+  },
+  {
+   "path": "products/prime-massage-mattress.html",
+   "id": 45139,
+   "priority": 0.7
+  },
+  {
+   "path": "products/prime-ultra-2000-pocket-gel-mattress.html",
+   "id": 45121,
+   "priority": 0.7
+  },
+  {
+   "path": "products/rangford-wingback-bed-frame.html",
+   "id": 45653,
+   "priority": 0.7
+  },
+  {
+   "path": "products/rihana-ottoman-blanket-storage-box.html",
+   "id": 45829,
+   "priority": 0.7
+  },
+  {
+   "path": "products/rio-divan-bed.html",
+   "id": 43279,
+   "priority": 0.7
+  },
+  {
+   "path": "products/rome-open-coil-mattress.html",
+   "id": 45076,
+   "priority": 0.7
+  },
+  {
+   "path": "products/royal-4000-pocket-mattress.html",
+   "id": 45774,
+   "priority": 0.7
+  },
+  {
+   "path": "products/san-diego-ottoman-divan-bed.html",
+   "id": 40152,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sicily-ottoman-toy-storage-box.html",
+   "id": 45844,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sienna-upholstered-full-chesterfield-bedframe.html",
+   "id": 45613,
+   "priority": 0.7
+  },
+  {
+   "path": "products/signature-classic-luxury-pet-divan-bed-with-headboard.html",
+   "id": 45825,
+   "priority": 0.7
+  },
+  {
+   "path": "products/signature-plain-luxury-pet-divan-bed-with-headboard.html",
+   "id": 45821,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sleep-cool-mattress-protector.html",
+   "id": 45014,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sleep-cool-pillow-protector.html",
+   "id": 45902,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sleigh-bed.html",
+   "id": 40031,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sophia-fabric-bed-frame-with-wingback-headboard.html",
+   "id": 45641,
+   "priority": 0.7
+  },
+  {
+   "path": "products/super-soft-mattress-protector.html",
+   "id": 44993,
+   "priority": 0.7
+  },
+  {
+   "path": "products/super-soft-pillow-protector.html",
+   "id": 45904,
+   "priority": 0.7
+  },
+  {
+   "path": "products/superior-mattress-protector.html",
+   "id": 45007,
+   "priority": 0.7
+  },
+  {
+   "path": "products/superior-pillow-protector.html",
+   "id": 45907,
+   "priority": 0.7
+  },
+  {
+   "path": "products/suva-divan-bed.html",
+   "id": 40091,
+   "priority": 0.7
+  },
+  {
+   "path": "products/sydney-floor-standing-headboard.html",
+   "id": 45847,
+   "priority": 0.7
+  },
+  {
+   "path": "products/texas-upholstered-bed.html",
+   "id": 43302,
+   "priority": 0.7
+  },
+  {
+   "path": "products/the-cool-pillow-collection.html",
+   "id": 45050,
+   "priority": 0.7
+  },
+  {
+   "path": "products/the-royal-grand-imperial-high-headboard-bed-frame.html",
+   "id": 39661,
+   "priority": 0.7
+  },
+  {
+   "path": "products/tokyo-divan-bed.html",
+   "id": 43284,
+   "priority": 0.7
+  },
+  {
+   "path": "products/upholstered-bed.html",
+   "id": 39982,
+   "priority": 0.7
+  },
+  {
+   "path": "products/victoria-divan-bed.html",
+   "id": 40081,
+   "priority": 0.7
+  }
+ ]
+}

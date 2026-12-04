@@ -53,6 +53,13 @@ live content; everything else needs a user listed in `admins`. Storage bucket `m
 
 Schema changes: add a file to `supabase/migrations/`, then `supabase db push --remote` (needs `SUPABASE_DB_PASSWORD`).
 
+## Sitemap
+
+`/sitemap.xml` is served by `site/api/sitemap.js` from the page list in `site/api/_sitemap-pages.json`. It leaves out
+products hidden or archived in the admin and adds products created there. `site/robots.txt` points to it and blocks
+`/admin/` and `/api/`. After adding or removing a page, run `node build/make-sitemap.js`. When the custom domain is
+live, change the `Sitemap:` line in `robots.txt` (the sitemap itself uses whatever domain it is requested on).
+
 ## Before every deploy
 
 Run `node build/version-assets.js`. It stamps each page's CSS/JS links with a content hash (`fk.css?v=…`) so visitors' browsers
