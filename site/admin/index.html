@@ -279,7 +279,8 @@ function staticImages(id){const p=STATIC[id];if(!p)return[];return p.im.map((u,i
 const currentImages=p=>p.images||staticImages(p.id);
 const thumbOf=p=>{const s=STATIC[p.id];if(!p.images&&s&&s.lc>0)return `../assets/p/${p.id}-0-s.webp`;return imgURL(currentImages(p)[0])};
 const isCustom=p=>p.id>=900000;
-const productURL=p=>isCustom(p)?`../products/item.html?s=${encodeURIComponent(p.slug)}`:`../products/${p.slug}.html`;
+// built-in products keep the page they were generated with, whatever the database slug says
+const productURL=p=>isCustom(p)?`../products/item.html?s=${encodeURIComponent(p.slug)}`:`../products/${STATIC[p.id]?.s||p.slug}.html`;
 
 /* ---------- auth ---------- */
 async function boot(){
@@ -299,11 +300,11 @@ sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showLogin()});
 /* ---------- tabs ---------- */
 function go(tab){$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));$$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==tab);try{localStorage.setItem('fk-admin-tab',tab)}catch(e){}scrollTo(0,0)}
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)go(g.dataset.goto);if(e.target.closest('[data-refresh]'))loadAll()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)go(g.dataset.goto);if(e.target.closest('[data-refresh]'))loadAll().then(ok=>ok&&toast('Up to date'))});
 try{const t=localStorage.getItem('fk-admin-tab');if(t&&document.querySelector(`[data-view="${t}"]`))go(t)}catch(e){}
 
 /* ---------- data ---------- */
-async function loadAll(){
+async function loadAll(quiet){
   const q=await Promise.all([
     sb.from('orders').select('*').order('created_at',{ascending:false}),
     sb.from('newsletter_subscribers').select('*').order('created_at',{ascending:false}),
@@ -313,12 +314,19 @@ async function loadAll(){
     sb.from('reviews').select('*').order('sort_order').order('id'),
     sb.from('site_settings').select('*')
   ]);await staticReady;
-  const bad=q.find(r=>r.error);if(bad){toast('Could not load data: '+bad.error.message);return}
+  const bad=q.find(r=>r.error);if(bad){if(!quiet)toast('Could not load data: '+bad.error.message);return false}
+  const newBefore=orders.filter(o=>o.status==='new').length;
   [orders,subs,products,swatches,promos,reviews]=q.map(r=>r.data);settings=Object.fromEntries(q[6].data.map(r=>[r.key,r.value]));
   products.sort((a,b)=>(isCustom(b)-isCustom(a))||a.name.localeCompare(b.name));
-  renderAll();
+  renderAll();loadedAt=Date.now();
+  const newNow=orders.filter(o=>o.status==='new').length;if(quiet&&newNow>newBefore)toast(`${newNow-newBefore} new order request(s)`);return true
 }
-function renderAll(){renderOverview();renderOrders();renderProducts();renderSwatches();renderPromos();renderReviews();renderSubs();renderSettings();badges()}
+function renderAll(){renderOverview();renderOrders();renderProducts();renderSwatches();renderPromos();renderReviews();renderSubs();if(!annDirty)renderSettings();badges()}
+/* new orders and swatch requests show up without a manual refresh: on returning to the tab and every 2 minutes,
+   unless a drawer is open (so nothing being edited is redrawn) */
+let loadedAt=0;
+function autoRefresh(){if($('#appView').hidden||!$('#detail').hidden||document.hidden||Date.now()-loadedAt<30000)return;loadAll(true)}
+document.addEventListener('visibilitychange',autoRefresh);setInterval(autoRefresh,120000);
 function badges(){const n=orders.filter(o=>o.status==='new').length,s=swatches.filter(x=>x.status==='new').length;
   $('#nOrders').textContent=n;$('#nOrders').hidden=!n;$('#nSwatches').textContent=s;$('#nSwatches').hidden=!s}
 
@@ -351,10 +359,14 @@ $('#oSearch').oninput=renderOrders;$('#oStatus').onchange=renderOrders;
 document.addEventListener('click',e=>{const r=e.target.closest('tr[data-order]');if(r)openOrder(r.dataset.order)});
 function openOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;
   const opts=it=>{const s=it.options||{};return(s.extra&&s.extra.length?s.extra:[s.size,s.color,s.headboard,s.storage]).filter(Boolean).join(' · ')};
+  const low=it=>{const p=products.find(x=>x.id===+it.id),S=STATIC[+it.id];const min=p?+p.price:S?+S.p:null;return min!=null&&(+it.price||0)<min-0.01};
+  const sum=(o.items||[]).reduce((s,i)=>s+(+i.price||0)*(+i.qty||0),0),mathOff=Math.abs(sum-(+o.subtotal||0))>0.05||Math.abs((+o.subtotal||0)-(+o.discount||0)-(+o.total||0))>0.05;
+  const warn=(o.items||[]).some(low)||mathOff;
   openDrawer(`<header><div><h3>Order #${ref(o.id)}</h3><div class="sub">${when(o.created_at)}</div></div><button class="x" data-close aria-label="Close">×</button></header>
    <section><h4>Customer</h4><dl><dt>Name</dt><dd>${esc(o.customer_name)}</dd><dt>Email</dt><dd><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></dd>
     <dt>Phone</dt><dd><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></dd><dt>Address</dt><dd style="white-space:pre-line">${esc(o.address)}</dd><dt>Postcode</dt><dd>${esc(o.postcode)}</dd></dl></section>
-   <section><h4>Items</h4>${(o.items||[]).map(it=>`<div class="line"><div>${esc(it.name||('Product '+it.id))} × ${esc(it.qty)}<small>${esc(opts(it))}</small></div><div class="num">${gbp((+it.price||0)*(+it.qty||0))}</div></div>`).join('')}
+   ${warn?`<section><p style="margin:0;padding:12px 14px;border-radius:10px;background:#fdf0ec;color:var(--sale)"><b>Check the prices before confirming.</b> ${mathOff?'The totals don’t add up.':'An item is priced below that product’s lowest price.'} Order requests are put together in the customer’s browser, so always confirm the price on the call.</p></section>`:''}
+   <section><h4>Items</h4>${(o.items||[]).map(it=>`<div class="line"><div>${esc(it.name||('Product '+it.id))} × ${esc(it.qty)}${low(it)?' <b style="color:var(--sale)">(price below catalogue)</b>':''}<small>${esc(opts(it))}</small></div><div class="num">${gbp((+it.price||0)*(+it.qty||0))}</div></div>`).join('')}
     <div class="line sub"><span>Subtotal</span><span>${gbp(o.subtotal)}</span></div>${+o.discount?`<div class="line" style="color:var(--sale)"><span>Promo ${esc(o.promo_code||'')}</span><span>−${gbp(o.discount)}</span></div>`:''}
     <div class="tot"><span>Total</span><span>${gbp(o.total)}</span></div></section>
    <section><h4>Status and notes</h4><label>Status<select id="dStatus">${STATUSES.map(s=>`<option ${s===o.status?'selected':''} value="${s}">${cap(s)}</option>`).join('')}</select></label>
@@ -571,8 +583,11 @@ function renderSwatches(){const st=$('#swStatus').value;const list=swatches.filt
    <tr><td>${esc(s.name)}<div class="sub">${esc(s.email)} · ${day(s.created_at)}</div><div class="sub">${esc(s.product_name||'')}</div></td>
    <td class="hide-m">${s.fabrics.map(esc).join(', ')}</td><td class="hide-m sub" style="white-space:pre-line">${esc(s.address)}\n${esc(s.postcode)}</td>
    <td><span class="pill ${esc(s.status)}">${s.status==='new'?'To post':cap(s.status)}</span></td>
-   <td class="num"><div class="acts">${s.status!=='sent'?`<button class="btn sm" data-sw="${s.id}" data-st="sent">Mark sent</button>`:`<button class="btn ghost sm" data-sw="${s.id}" data-st="new">Undo</button>`}${s.status==='new'?`<button class="btn danger sm" data-sw="${s.id}" data-st="cancelled">Cancel</button>`:''}</div></td></tr>`).join('')}</tbody></table>`}
+   <td class="num"><div class="acts">${s.status!=='sent'?`<button class="btn sm" data-sw="${s.id}" data-st="sent">Mark sent</button>`:`<button class="btn ghost sm" data-sw="${s.id}" data-st="new">Undo</button>`}${s.status==='new'?`<button class="btn danger sm" data-sw="${s.id}" data-st="cancelled">Cancel</button>`:`<button class="btn danger sm" data-swdel="${s.id}">Delete</button>`}</div></td></tr>`).join('')}</tbody></table>`}
 $('#swStatus').onchange=renderSwatches;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-swdel]');if(!b)return;if(!confirmClick(b,'Confirm'))return;b.disabled=true;
+  const {error}=await sb.from('swatch_requests').delete().eq('id',b.dataset.swdel);if(error){b.disabled=false;return toast(error.message)}
+  swatches=swatches.filter(s=>s.id!==b.dataset.swdel);renderSwatches();renderOverview();badges();toast('Request deleted')});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sw]');if(!b)return;b.disabled=true;
   const {error}=await sb.from('swatch_requests').update({status:b.dataset.st}).eq('id',b.dataset.sw);if(error){b.disabled=false;return toast(error.message)}
   swatches.find(s=>s.id===b.dataset.sw).status=b.dataset.st;renderSwatches();renderOverview();badges();toast('Updated')});
@@ -629,16 +644,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-unsu
   subs=subs.filter(s=>String(s.id)!==b.dataset.unsub);renderSubs();renderOverview();toast('Subscriber removed')});
 
 /* ---------- settings ---------- */
-let ann=[];
+let ann=[],annDirty=false; // unsaved announcement edits survive a refresh
 function renderSettings(){ann=(settings.announcements||[]).slice();drawAnn()}
 function drawAnn(){$('#annList').innerHTML=ann.length?ann.map((t,i)=>`<div class="li"><input value="${esc(t)}" data-ann="${i}" maxlength="90" aria-label="Message ${i+1}"><button type="button" data-annmv="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" data-annmv="${i}" data-d="1" ${i===ann.length-1?'disabled':''} aria-label="Move down">↓</button><button type="button" data-annrm="${i}" aria-label="Remove">✕</button></div>`).join(''):'<p class="sub" style="margin:0">No messages: the bar is hidden.</p>'}
-$('#annList').addEventListener('input',e=>{const i=e.target.dataset.ann;if(i!=null)ann[+i]=e.target.value});
+$('#annList').addEventListener('input',e=>{const i=e.target.dataset.ann;if(i!=null){ann[+i]=e.target.value;annDirty=true}});
 $('#annList').addEventListener('click',e=>{const m=e.target.closest('[data-annmv]'),r=e.target.closest('[data-annrm]');
-  if(m){const i=+m.dataset.annmv,j=i+ +m.dataset.d;[ann[i],ann[j]]=[ann[j],ann[i]];drawAnn()}if(r){ann.splice(+r.dataset.annrm,1);drawAnn()}});
-$('#annAdd').onclick=()=>{ann.push('');drawAnn();const ins=$$('#annList input');ins[ins.length-1].focus()};
+  if(m){const i=+m.dataset.annmv,j=i+ +m.dataset.d;[ann[i],ann[j]]=[ann[j],ann[i]];annDirty=true;drawAnn()}if(r){ann.splice(+r.dataset.annrm,1);annDirty=true;drawAnn()}});
+$('#annAdd').onclick=()=>{ann.push('');annDirty=true;drawAnn();const ins=$$('#annList input');ins[ins.length-1].focus()};
 $('#annSave').onclick=async()=>{const value=ann.map(s=>s.trim()).filter(Boolean);
   const {error}=await sb.from('site_settings').upsert({key:'announcements',value,updated_at:new Date().toISOString()});if(error)return toast(error.message);
-  settings.announcements=value;renderSettings();toast('Saved. The bar updates within about a minute.')};
+  settings.announcements=value;annDirty=false;renderSettings();toast('Saved. The bar updates within about a minute.')};
 $('#pwForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.pw.value.length<10)return toast('Use at least 10 characters');if(f.pw.value!==f.pw2.value)return toast('The two passwords don’t match');
   const {error}=await sb.auth.updateUser({password:f.pw.value});if(error)return toast(error.message);f.reset();toast('Password changed')});
 
