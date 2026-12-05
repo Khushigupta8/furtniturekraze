@@ -254,6 +254,8 @@ dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}dt{color:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://ctjyzqxsdtmnydxbfqqr.supabase.co','sb_publishable_Xi_trCmBrzPx1Y8F7T47KQ_m2wIupjH');
+// remember when anything was last saved, so a reload that started before a save never redraws older data over it
+let lastWrite=0;{const _from=sb.from.bind(sb);sb.from=t=>{const q=_from(t);for(const m of ['insert','update','delete','upsert']){const f=q[m].bind(q);q[m]=(...a)=>{lastWrite=Date.now();return f(...a)}}return q}}
 const STATUSES=['new','contacted','confirmed','paid','dispatched','delivered','cancelled'];
 const TYPES={divan:'Divan bed',ottoman:'Ottoman bed',upholstered:'Upholstered bed',ambassador:'Ambassador bed',wingback:'Wingback bed',sleigh:'Sleigh bed',mattress:'Mattress',box:'Ottoman storage box',pet:'Pet divan bed',headboard:'Headboard',protector:'Mattress / pillow protector',pillow:'Pillow'};
 const STD_SIZES=['Single','Small Double','Double','King','Super King'];
@@ -305,6 +307,7 @@ try{const t=localStorage.getItem('fk-admin-tab');if(t&&document.querySelector(`[
 
 /* ---------- data ---------- */
 async function loadAll(quiet){
+  const started=Date.now();
   const q=await Promise.all([
     sb.from('orders').select('*').order('created_at',{ascending:false}),
     sb.from('newsletter_subscribers').select('*').order('created_at',{ascending:false}),
@@ -314,6 +317,7 @@ async function loadAll(quiet){
     sb.from('reviews').select('*').order('sort_order').order('id'),
     sb.from('site_settings').select('*')
   ]);await staticReady;
+  if(lastWrite>=started)return loadAll(quiet); // something was saved meanwhile: fetch again
   const bad=q.find(r=>r.error);if(bad){if(!quiet)toast('Could not load data: '+bad.error.message);return false}
   const newBefore=orders.filter(o=>o.status==='new').length;
   [orders,subs,products,swatches,promos,reviews]=q.map(r=>r.data);settings=Object.fromEntries(q[6].data.map(r=>[r.key,r.value]));

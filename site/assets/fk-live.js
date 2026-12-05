@@ -108,7 +108,22 @@
   }
 
   var cached = readCache(), booted = false;
-  function go(d) { if (booted) return; booted = true; try { merge(d) } catch (e) { console.warn('[fk-live]', e) } boot() }
+  // a product just added in the admin may be missing from a cached copy (browser or edge): ask the database itself
+  function missingNewProduct(d) {
+    var b = document.body; if (b.dataset.page !== 'product') return false;
+    var s = b.dataset.slug || new URLSearchParams(location.search).get('s'); if (!s) return false;
+    if (typeof CATALOG !== 'undefined' && CATALOG.some(function (x) { return x.s === s })) return false;
+    return !(d && (d.products || []).some(function (x) { return x.s === s }));
+  }
+  function fetchDirect() {
+    return withTimeout(fetch(SB_URL + '/rest/v1/rpc/storefront', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}' }).then(getJSON), TIMEOUT_MS);
+  }
+  function apply(d) { if (booted) return; booted = true; try { merge(d) } catch (e) { console.warn('[fk-live]', e) } boot() }
+  function go(d) {
+    if (booted) return;
+    if (!missingNewProduct(d)) return apply(d);
+    fetchDirect().then(function (f) { writeCache(f); apply(f) }).catch(function () { apply(d) });
+  }
   if (cached && cached.d && Date.now() - cached.t < FRESH_MS) {
     go(cached.d);
     fetchLive().then(writeCache).catch(function () {});

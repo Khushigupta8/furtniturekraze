@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
       return res.status(502).send(body);
     }
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=30');
     return res.status(200).send(body);
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
