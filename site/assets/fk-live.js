@@ -97,7 +97,27 @@
     });
   }
 
+  /* business details saved in the admin (Settings > Business details) fill the help page, footer and legal pages.
+     [data-biz=key]      text set to the value (email/phone become links); keeps its own text if the value is empty
+     [data-biz-if=a b]   starts hidden, shown when any of those values is filled in
+     [data-biz-none=a b] shown only while all of those values are empty */
+  function applyBiz() {
+    var B = (window.FK_SETTINGS && FK_SETTINGS.business) || {};
+    var has = function (k) { return typeof B[k] === 'string' && B[k].trim() !== '' };
+    var keys = function (el, attr) { return el.getAttribute(attr).split(/\s+/).filter(Boolean) };
+    document.querySelectorAll('[data-biz]').forEach(function (el) {
+      var k = el.getAttribute('data-biz'); if (!has(k)) return; var v = B[k].trim();
+      if (k === 'email') el.innerHTML = '<a href="mailto:' + esc(v) + '">' + esc(v) + '</a>';
+      else if (k === 'phone') el.innerHTML = '<a href="tel:' + esc(v.replace(/[^+\d]/g, '')) + '">' + esc(v) + '</a>';
+      else if (k === 'address') el.innerHTML = esc(v).replace(/\n/g, '<br>');
+      else el.textContent = v;
+    });
+    document.querySelectorAll('[data-biz-if]').forEach(function (el) { el.hidden = !keys(el, 'data-biz-if').some(has) });
+    document.querySelectorAll('[data-biz-none]').forEach(function (el) { el.hidden = keys(el, 'data-biz-none').some(has) });
+  }
+
   function boot() {
+    try { applyBiz() } catch (e) { console.warn('[fk-live]', e) }
     try { productPage() } catch (e) { console.warn('[fk-live]', e) }
     var i = 0;
     (function next() {

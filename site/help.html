@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://furniturekraze.vercel.app/assets/brand/fk-og.jpg">
 <meta property="og:site_name" content="FurnitureKraze">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fk.css?v=b44f75a8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fk.css?v=02e59269">
 <link rel="preload" href="api/storefront" as="fetch" crossorigin="anonymous">
 </head>
 <body data-page="help">
@@ -57,13 +57,14 @@
         <details><summary>What's the difference between an ottoman and a divan?</summary><p>An ottoman lifts on gas struts to reveal storage under the whole mattress. A divan is a sturdy upholstered base, often with drawers that open from the sides.</p></details>
         <details><summary>Can I choose my own size and fabric?</summary><p>Yes. Every bed is made to order, from small single to super king, in more than 50 fabrics from plush velvet to teddy bouclé. Free swatches are available.</p></details>
         <details><summary>What should I measure for delivery?</summary><p>Check doorways, stair turns and lift openings. Split headboards and two-part bases make it easier to get a large bed into a tight space.</p></details>
-        <details><summary>How long does delivery take?</summary><p>Most made-to-order beds are delivered free to your door. You'll get a delivery day once your bed has been made.</p></details>
+        <details><summary>How long does delivery take?</summary><p>Most beds are made to order and delivered free to your door in 7 to 8 working days after we confirm your order (a few take up to 10). We’ll give you a delivery date, and we can hold your order if you need it later. See <a href="delivery-returns.html">delivery &amp; returns</a>.</p></details>
+        <details><summary>Can I return my bed?</summary><p>Beds made to your size, fabric and options can’t be returned for a change of mind, but your legal rights always apply if anything is faulty or damaged, and frames have a 3-year warranty. The details are on our <a href="delivery-returns.html">delivery &amp; returns</a> page.</p></details>
       </div>
     </div>
   </section>
 <section class="sec" style="padding-top:0" aria-labelledby="measH"><div class="wrap help-grid">
   <div class="help-card" data-reveal><h2 id="measH">Before you order</h2><ol class="steps"><li><b>Measure the room.</b> Allow about 60 cm of walking space either side and at the foot of the bed.</li><li><b>Measure the route.</b> Check doorways, stair turns and lift openings against the packed sizes on each product page.</li><li><b>Choose a base.</b> Ottomans need space above to lift; divans with drawers need about 50 cm to the side to open them.</li><li><b>Order swatches.</b> Up to six free fabric samples so you can see colours in your own light.</li></ol></div>
-  <div class="help-card dark" data-reveal style="--d:.1s"><h2>Contact us</h2><p>Our team can help with sizes, fabrics and delivery.</p><dl class="facts"><div><dt>Phone</dt><dd>To be confirmed</dd></div><div><dt>Email</dt><dd>To be confirmed</dd></div><div><dt>Hours</dt><dd>To be confirmed</dd></div></dl><p class="placeholder-note" style="color:#b9aa98">Contact details are placeholders until FurnitureKraze's details are confirmed.</p></div>
+  <div class="help-card dark" data-reveal style="--d:.1s"><h2>Contact us</h2><p>Our team can help with sizes, fabrics and delivery.</p><dl class="facts" data-biz-if="phone email hours" hidden><div data-biz-if="phone" hidden><dt>Phone</dt><dd data-biz="phone"></dd></div><div data-biz-if="email" hidden><dt>Email</dt><dd data-biz="email"></dd></div><div data-biz-if="hours" hidden><dt>Hours</dt><dd data-biz="hours"></dd></div></dl><p data-biz-none="phone email">Send an order request from your bag, or order free swatches from any product page, and we’ll get back to you within one working day.</p></div>
 </div></section>
 </main>
 <footer>
@@ -78,7 +79,7 @@
       <div><h4>More</h4><ul><li><a href="mattresses.html">Mattresses</a></li><li><a href="storage-boxes.html">Storage Boxes</a></li><li><a href="pet-beds.html">Pet Beds</a></li><li><a href="headboards.html">Headboards</a></li><li><a href="bed-care.html">Bed Care</a></li></ul></div>
       <div><h4>Explore</h4><ul><li><a href="studio.html">3D studio</a></li><li><a href="lookbook.html">Lookbook</a></li><li><a href="showroom.html">360° showroom</a></li><li><a href="help.html">Help &amp; delivery</a></li></ul></div>
     </div>
-    <div class="fbot"><span>© FurnitureKraze</span><span>Design mockup · products, photos and prices from the live catalogue</span></div>
+    <div class="fbot"><span>© 2026 <span data-biz="legal_name">FurnitureKraze</span><span data-biz-if="company_no" hidden> · Company no. <span data-biz="company_no"></span></span><span data-biz-if="vat_no" hidden> · VAT <span data-biz="vat_no"></span></span></span><span class="flegal"><a href="delivery-returns.html">Delivery &amp; returns</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></span></div>
   </div>
 </footer>
 <div class="overlay" id="overlay"></div>
@@ -105,6 +106,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>window.ROOT="";</script>
 <script defer src="assets/fk-data.js?v=313192ca"></script>
-<script defer src="assets/fk-live.js?v=e9d1a9a8" data-load="fk-engine.js?v=8dd94fdf fk-ui.js?v=246263e2"></script>
+<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=8dd94fdf fk-ui.js?v=899f7bd9"></script>
 </body>
 </html>

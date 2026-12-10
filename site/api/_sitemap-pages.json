@@ -1,8 +1,16 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-10",
  "pages": [
   {
    "path": "bed-care.html",
+   "priority": 0.8
+  },
+  {
+   "path": "cookies.html",
+   "priority": 0.8
+  },
+  {
+   "path": "delivery-returns.html",
    "priority": 0.8
   },
   {
@@ -38,6 +46,10 @@
    "priority": 0.8
   },
   {
+   "path": "privacy.html",
+   "priority": 0.8
+  },
+  {
    "path": "shop.html",
    "priority": 0.9
   },
@@ -55,6 +67,10 @@
   },
   {
    "path": "studio.html",
+   "priority": 0.8
+  },
+  {
+   "path": "terms.html",
    "priority": 0.8
   },
   {
