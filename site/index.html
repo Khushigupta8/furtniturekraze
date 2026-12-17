@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://furniturekraze.vercel.app/assets/brand/fk-og.jpg">
 <meta property="og:site_name" content="FurnitureKraze">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fk.css?v=02e59269">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fk.css?v=76936d8e">
 <link rel="preload" href="api/storefront" as="fetch" crossorigin="anonymous">
 </head>
 <body data-page="home">
@@ -52,8 +52,8 @@
     <div id="heroCanvas" aria-label="3D bedroom with an ottoman bed. Drag to look around."></div>
     <div class="hero-copy">
       <p class="hero-kick" data-reveal>Handmade in the UK, made to order</p>
-      <h1 id="heroH" class="split" data-split>Beds made by hand, <em>in your fabric.</em></h1>
-      <p class="lede" data-reveal style="--d:.45s">Choose the frame, the size and one of 52 fabrics. Turn it round in 3D, open the storage, then see it on your own bedroom floor before you order.</p>
+      <h1 id="heroH" class="split" data-split>Your dream bed, <em>built your way.</em></h1>
+      <p class="lede" data-reveal style="--d:.45s">Pick the frame, the size and one of 52 fabrics. Spin it in 3D, pop open the storage, then drop it onto your own bedroom floor before you buy.</p>
       <div class="ctas" data-reveal style="--d:.6s">
         <a href="shop.html" class="btn gold">Shop the beds</a>
         <a href="studio.html" class="link-arrow">Build your own <span>→</span></a>
@@ -67,11 +67,20 @@
   </section>
 
 <div class="ribbon" aria-label="Featured beds"><div class="ribbon-track" id="ribbon"></div></div>
+  <!-- STATS -->
+  <section class="stats" aria-label="FurnitureKraze in numbers">
+    <div class="wrap">
+      <div class="stat" data-reveal><b>52</b><span>fabrics, from plush velvet to soft teddy</span></div>
+      <div class="stat" data-reveal style="--d:.08s;--c:var(--lilac)"><b>117</b><span>beds, mattresses and bedroom pieces</span></div>
+      <div class="stat" data-reveal style="--d:.16s;--c:var(--mint)"><b>3D</b><span>spin any bed, then see it in your room with AR</span></div>
+      <div class="stat" data-reveal style="--d:.24s;--c:var(--peach)"><b>£0</b><span>delivery to your door, anywhere in the UK</span></div>
+    </div>
+  </section>
   <!-- COLLECTIONS -->
   <section class="sec" aria-labelledby="colH" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow" data-reveal>Collections</p><h2 id="colH" class="split" data-split>Shop by <em>Bed Style</em></h2></div>
+        <div><p class="eyebrow" data-reveal>Collections</p><h2 id="colH" class="split" data-split>Find your <em>bed style</em></h2></div>
         <p data-reveal>From soft upholstered frames to clever under-bed storage, find a bed that fits the way you live.</p>
       </div>
       <div class="cols" id="cols"></div>
@@ -93,7 +102,7 @@
     <img src="assets/img/hero-country-bedroom.webp" alt="" data-parallax>
     <div class="in">
       
-      <h2 id="featH" class="split" data-split>Built slowly. <em>Slept on</em> for years.</h2>
+      <h2 id="featH" class="split" data-split>Made by hand. <em>Loved</em> for years.</h2>
       <p data-reveal>Sustainably sourced solid hardwood, hand-finished upholstery and your choice of size, fabric and headboard, built for you and delivered to your door.</p>
       <a href="studio.html" class="btn light magnet" data-reveal>Design your bed</a>
     </div>
@@ -205,6 +214,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>window.ROOT="";</script>
 <script defer src="assets/fk-data.js?v=313192ca"></script>
-<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=8dd94fdf fk-ui.js?v=899f7bd9"></script>
+<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=af2e54b6 fk-ui.js?v=899f7bd9"></script>
 </body>
 </html>

@@ -408,20 +408,20 @@ function plankTexture(){const c=document.createElement('canvas');c.width=512;c.h
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 
 /* hero bedroom set (walls, floor, rug, side tables), stays out of AR exports */
-function artTexture(){const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d');x.fillStyle='#efe7dc';x.fillRect(0,0,512,384);
- const blobs=[['#c9a882',150,220,150],['#8f9a86',330,170,120],['#d9c7ae',260,290,170],['#a7795a',380,280,70],['#e8dccb',120,110,90]];
+function artTexture(){const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d');x.fillStyle='#fff6ea';x.fillRect(0,0,512,384);
+ const blobs=[['#ff5a36',150,220,150],['#8fe3bd',330,170,120],['#ffd35c',260,290,170],['#1d1430',380,280,70],['#c9bbff',120,110,90]];
  for(const[c,X,Y,R]of blobs){x.fillStyle=c;x.globalAlpha=.85;x.beginPath();x.ellipse(X,Y,R,R*.72,Math.random(),0,7);x.fill()}
- x.globalAlpha=1;x.strokeStyle='#3a2b20';x.lineWidth=2;x.beginPath();x.moveTo(60,300);x.bezierCurveTo(180,120,300,330,460,90);x.stroke();
+ x.globalAlpha=1;x.strokeStyle='#1d1430';x.lineWidth=2;x.beginPath();x.moveTo(60,300);x.bezierCurveTo(180,120,300,330,460,90);x.stroke();
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
 function addHeroRoom(stage){
-  const sc=stage.scene,g=new THREE.Group();const wallM=new THREE.MeshStandardMaterial({color:lin('#e6ddd0'),roughness:.95});
+  const sc=stage.scene,g=new THREE.Group();const wallM=new THREE.MeshStandardMaterial({color:lin('#b9a6ff'),roughness:.95});
   const Z=-1.3;g.add(M(new THREE.BoxGeometry(10,3.6,.1),wallM,0,1.8,Z-.05));
-  const mould=solid('#ece4d8',.85);
+  const mould=solid('#c7b8ff',.85);
   for(let i=-3;i<=3;i++){const cx=i*1.35,w=1.1,y0=.35,y1=2.75;[[cx,y1,w+.04,.04],[cx,y0,w+.04,.04],[cx-w/2,(y0+y1)/2,.04,y1-y0],[cx+w/2,(y0+y1)/2,.04,y1-y0]].forEach(([x,y,a,b])=>g.add(M(boxG(a,b,.03),mould,x,y,Z+.015)))}
-  g.add(M(boxG(10,.14,.03),solid('#f1eadf',.7),0,.07,Z+.02));
+  g.add(M(boxG(10,.14,.03),solid('#d7ccff',.7),0,.07,Z+.02));
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,7),new THREE.MeshStandardMaterial({map:plankTexture(),roughness:.62,envMapIntensity:.5}));fl.rotation.x=-Math.PI/2;fl.position.z=Z+3.5;fl.receiveShadow=true;g.add(fl);
-  const rug=M(new THREE.BoxGeometry(3.4,.012,2.8),fabric('#d4c6b2',.99),0,.006,.35);rug.castShadow=false;g.add(rug);
-  const rb=M(new THREE.BoxGeometry(3.25,.014,2.65),fabric('#c3b29b',.99),0,.008,.35);rb.castShadow=false;g.add(rb);
+  const rug=M(new THREE.BoxGeometry(3.4,.012,2.8),fabric('#ffc93d',.99),0,.006,.35);rug.castShadow=false;g.add(rug);
+  const rb=M(new THREE.BoxGeometry(3.25,.014,2.65),fabric('#ffd76b',.99),0,.008,.35);rb.castShadow=false;g.add(rb);
   const art=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.95),new THREE.MeshStandardMaterial({map:artTexture(),roughness:.9}));art.position.set(0,2.35,Z+.04);g.add(art);
   g.add(M(boxG(1.38,1.03,.03),solid('#2e241d',.5),0,2.35,Z+.02));
   const wood=solid('#6e5038',.5),brass=GOLD();
@@ -438,12 +438,12 @@ function addHeroRoom(stage){
 
 function initShowroom(){
   const el=$('#roomCanvas');const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(r.domElement);
-  const sc=new THREE.Scene();sc.environment=makeEnv(r);sc.background=lin('#e8dccd');sc.fog=new THREE.Fog(0xe8dccd,9,18);
+  const sc=new THREE.Scene();sc.environment=makeEnv(r);sc.background=lin('#e6defc');sc.fog=new THREE.Fog(0xe6defc,9,18);
   const cam=new THREE.PerspectiveCamera(70,1,.05,40);cam.position.set(0,1.45,0);
   const S=9,H=3.2;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshStandardMaterial({map:plankTexture(),roughness:.7}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
-  const wallM=new THREE.MeshStandardMaterial({color:lin('#efe6da'),roughness:.95,side:THREE.BackSide});const walls=new THREE.Mesh(new THREE.BoxGeometry(S,H,S),wallM);walls.position.y=H/2;walls.receiveShadow=true;sc.add(walls);
-  const trim=solid('#d9ccbb',.8);[[0,-S/2+.02,0],[0,S/2-.02,Math.PI],[S/2-.02,0,-Math.PI/2],[-S/2+.02,0,Math.PI/2]].forEach(([x,z,ry])=>{const m=M(new THREE.BoxGeometry(S,.12,.03),trim,x,.06,z);m.rotation.y=ry;sc.add(m)});
+  const wallM=new THREE.MeshStandardMaterial({color:lin('#e3daff'),roughness:.95,side:THREE.BackSide});const walls=new THREE.Mesh(new THREE.BoxGeometry(S,H,S),wallM);walls.position.y=H/2;walls.receiveShadow=true;sc.add(walls);
+  const trim=solid('#cfc3f7',.8);[[0,-S/2+.02,0],[0,S/2-.02,Math.PI],[S/2-.02,0,-Math.PI/2],[-S/2+.02,0,Math.PI/2]].forEach(([x,z,ry])=>{const m=M(new THREE.BoxGeometry(S,.12,.03),trim,x,.06,z);m.rotation.y=ry;sc.add(m)});
   // windows with light
   const winM=new THREE.MeshBasicMaterial({color:0xfffbf2});[[-1.6],[1.6]].forEach(([x])=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.9),winM);w.position.set(x,1.75,S/2-.03);w.rotation.y=Math.PI;sc.add(w);const f=M(new THREE.BoxGeometry(1.42,2.02,.05),solid('#f7f2ea',.6),x,1.75,S/2-.05);sc.add(f);const bar=M(new THREE.BoxGeometry(.04,1.9,.06),solid('#f7f2ea',.6),x,1.75,S/2-.06);sc.add(bar)});
   sc.add(new THREE.HemisphereLight(0xfff6ea,0x9c8670,.7));
