@@ -409,19 +409,19 @@ function plankTexture(){const c=document.createElement('canvas');c.width=512;c.h
 
 /* hero bedroom set (walls, floor, rug, side tables), stays out of AR exports */
 function artTexture(){const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d');x.fillStyle='#fff6ea';x.fillRect(0,0,512,384);
- const blobs=[['#ff5a36',150,220,150],['#8fe3bd',330,170,120],['#ffd35c',260,290,170],['#1d1430',380,280,70],['#c9bbff',120,110,90]];
+ const blobs=[['#ff8a5c',150,220,150],['#d6cdf2',330,170,120],['#f3ede5',260,290,170],['#1d1430',380,280,70],['#ffd2c2',120,110,90]];
  for(const[c,X,Y,R]of blobs){x.fillStyle=c;x.globalAlpha=.85;x.beginPath();x.ellipse(X,Y,R,R*.72,Math.random(),0,7);x.fill()}
  x.globalAlpha=1;x.strokeStyle='#1d1430';x.lineWidth=2;x.beginPath();x.moveTo(60,300);x.bezierCurveTo(180,120,300,330,460,90);x.stroke();
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
 function addHeroRoom(stage){
-  const sc=stage.scene,g=new THREE.Group();const wallM=new THREE.MeshStandardMaterial({color:lin('#b9a6ff'),roughness:.95});
+  const sc=stage.scene,g=new THREE.Group();const wallM=new THREE.MeshStandardMaterial({color:lin('#d6cdf2'),roughness:.95});
   const Z=-1.3;g.add(M(new THREE.BoxGeometry(10,3.6,.1),wallM,0,1.8,Z-.05));
-  const mould=solid('#c7b8ff',.85);
+  const mould=solid('#dfd8f6',.85);
   for(let i=-3;i<=3;i++){const cx=i*1.35,w=1.1,y0=.35,y1=2.75;[[cx,y1,w+.04,.04],[cx,y0,w+.04,.04],[cx-w/2,(y0+y1)/2,.04,y1-y0],[cx+w/2,(y0+y1)/2,.04,y1-y0]].forEach(([x,y,a,b])=>g.add(M(boxG(a,b,.03),mould,x,y,Z+.015)))}
-  g.add(M(boxG(10,.14,.03),solid('#d7ccff',.7),0,.07,Z+.02));
+  g.add(M(boxG(10,.14,.03),solid('#ece7fa',.7),0,.07,Z+.02));
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,7),new THREE.MeshStandardMaterial({map:plankTexture(),roughness:.62,envMapIntensity:.5}));fl.rotation.x=-Math.PI/2;fl.position.z=Z+3.5;fl.receiveShadow=true;g.add(fl);
-  const rug=M(new THREE.BoxGeometry(3.4,.012,2.8),fabric('#ffc93d',.99),0,.006,.35);rug.castShadow=false;g.add(rug);
-  const rb=M(new THREE.BoxGeometry(3.25,.014,2.65),fabric('#ffd76b',.99),0,.008,.35);rb.castShadow=false;g.add(rb);
+  const rug=M(new THREE.BoxGeometry(3.4,.012,2.8),fabric('#cdbfae',.99),0,.006,.35);rug.castShadow=false;g.add(rug);
+  const rb=M(new THREE.BoxGeometry(3.25,.014,2.65),fabric('#dccfbf',.99),0,.008,.35);rb.castShadow=false;g.add(rb);
   const art=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.95),new THREE.MeshStandardMaterial({map:artTexture(),roughness:.9}));art.position.set(0,2.35,Z+.04);g.add(art);
   g.add(M(boxG(1.38,1.03,.03),solid('#2e241d',.5),0,2.35,Z+.02));
   const wood=solid('#6e5038',.5),brass=GOLD();
