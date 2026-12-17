@@ -248,9 +248,12 @@ pages.home=()=>{
   $('#ribbon').innerHTML=html+html;
   // collections
   const defs=[['ottoman','Ottoman Beds','Lift-up storage',LOCAL.hero],['divan','Divan Beds','Drawers & headboards',null],['wingback','Wingback Beds','Statement headboards',null],['upholstered','Upholstered Beds','Soft, tailored frames',LOCAL.layered],['mattress','Mattresses','Pocket-sprung & memory',null],['box','Storage Boxes','Blanket & toy boxes',null]];
-  $('#cols').innerHTML=defs.map(([g,t,s,im],i)=>{const types=GROUPS.find(x=>x[0]===g)[2];const items=CATALOG.filter(p=>types.includes(p.t));const src=im||pimg(items.find(p=>p.im.length),0,'m');
-    return `<a class="col" data-reveal style="--d:${i*.08}s" href="${curl(g)}"><img src="${src}" alt="" loading="lazy"><span class="glare"></span><span class="cap"><span><span class="h3">${t}</span><small>${items.length} styles · ${s}</small></span><span class="arrow">→</span></span></a>`}).join('');
-  $$('#cols .col').forEach(c=>tilt(c,7));observe($('#cols'));
+  const colRows=defs.map(([g,t,s,im],i)=>{const types=GROUPS.find(x=>x[0]===g)[2];const items=CATALOG.filter(p=>types.includes(p.t));const src=im||pimg(items.find(p=>p.im.length),0,'m');return{g,t,s,src,n:items.length,i}});
+  $('#cols').innerHTML=`<ol class="cidx">${colRows.map(r=>`<li><a class="crow" data-reveal style="--d:${r.i*.06}s" href="${curl(r.g)}" data-i="${r.i}"><span class="cn">${String(r.i+1).padStart(2,'0')}</span><span class="ct">${r.t}</span><span class="cs">${r.s}</span><span class="cc">${r.n} styles</span><img class="cth" src="${r.src}" alt="" loading="lazy"></a></li>`).join('')}</ol><figure class="cprev" data-reveal><img id="cprevImg" src="${colRows[0].src}" alt=""><figcaption><span id="cprevN">01</span><span id="cprevT">${colRows[0].t}</span></figcaption></figure>`;
+  (()=>{const im=$('#cprevImg');let cur=0,tm;const show=i=>{if(i===cur)return;cur=i;const r=colRows[i];im.classList.add('swap');clearTimeout(tm);tm=setTimeout(()=>{im.src=r.src;$('#cprevN').textContent=String(i+1).padStart(2,'0');$('#cprevT').textContent=r.t;const on=()=>im.classList.remove('swap');if(im.complete)on();else im.onload=on},180)};
+   $$('#cols .crow').forEach(a=>{const i=+a.dataset.i;a.addEventListener('mouseenter',()=>show(i));a.addEventListener('focus',()=>show(i))});
+   colRows.forEach(r=>{const x=new Image();x.src=r.src})})();
+  observe($('#cols'));
   // coverflow
   (()=>{const items=CATALOG.filter(p=>p.im.length&&['ottoman','wingback','divan','sleigh','ambassador','upholstered'].includes(p.t)).sort((a,b)=>b.save-a.save).slice(0,12);
    const ringEl=$('#flowRing'),N=items.length,step=360/N;let rot=0,target=0,drag=null;
