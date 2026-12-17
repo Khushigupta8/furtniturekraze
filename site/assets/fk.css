@@ -1221,3 +1221,34 @@ nav.main a::after{height:1px;bottom:0}
 .bigband span::before{width:.18em;height:.18em}
 .scrib path{stroke-width:3}
 .scrib path+path{display:none}
+
+
+/* =================== handmade details: hand-drawn marks, stitching, swatches =================== */
+/* hand-drawn circle round a word */
+h2 em:has(.circ){position:relative;display:inline-block}
+.circ{position:absolute;left:-9%;top:-14%;width:118%;height:132%;overflow:visible;pointer-events:none}
+.circ path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:560;stroke-dashoffset:560;transition:stroke-dashoffset 1.4s var(--ease-out) .6s}
+.in-view .circ path{stroke-dashoffset:0}
+/* margin note in the hero */
+.hero-note{position:absolute;z-index:2;left:44%;top:16%;display:flex;align-items:flex-start;gap:4px;color:var(--ink);pointer-events:none;opacity:0;transform:rotate(-6deg);transition:opacity .8s 2.2s}
+.ready .hero-note{opacity:.85}
+.hero-note span{font:italic 400 1.55rem/1 var(--accent);white-space:nowrap}
+.hero-note svg{width:76px;height:58px;margin-top:12px}
+.hero-note path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero:has(#heroCanvas canvas:active) .hero-note{opacity:0;transition-delay:0s}
+@media (max-width:1100px){.hero-note{display:none}}
+/* upholstery stitching instead of plain rules */
+.bigband{border-block:0;background:
+  repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px) top/100% 1.5px no-repeat,
+  repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px) bottom/100% 1.5px no-repeat}
+.page-head{position:relative}
+.page-head::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1.5px;background:repeating-linear-gradient(90deg,var(--ink-2) 0 8px,transparent 8px 15px);opacity:.35}
+.usp{position:relative}
+.usp::after{content:"";position:absolute;inset:8px;border:1.5px dashed #1d143022;border-radius:14px;pointer-events:none}
+/* fabric strip: pinked-edge swatches */
+.fabric-strip span::before{width:30px;height:30px;border-radius:0;clip-path:polygon(0.0% 0.0%,7.1% 7.0%,14.3% 0.0%,21.4% 7.0%,28.6% 0.0%,35.7% 7.0%,42.9% 0.0%,50.0% 7.0%,57.1% 0.0%,64.3% 7.0%,71.4% 0.0%,78.6% 7.0%,85.7% 0.0%,92.9% 7.0%,100.0% 0.0%,93.0% 7.1%,100.0% 14.3%,93.0% 21.4%,100.0% 28.6%,93.0% 35.7%,100.0% 42.9%,93.0% 50.0%,100.0% 57.1%,93.0% 64.3%,100.0% 71.4%,93.0% 78.6%,100.0% 85.7%,93.0% 92.9%,100.0% 100.0%,92.9% 93.0%,85.7% 100.0%,78.6% 93.0%,71.4% 100.0%,64.3% 93.0%,57.1% 100.0%,50.0% 93.0%,42.9% 100.0%,35.7% 93.0%,28.6% 100.0%,21.4% 93.0%,14.3% 100.0%,7.1% 93.0%,0.0% 100.0%,7.0% 92.9%,0.0% 85.7%,7.0% 78.6%,0.0% 71.4%,7.0% 64.3%,0.0% 57.1%,7.0% 50.0%,0.0% 42.9%,7.0% 35.7%,0.0% 28.6%,7.0% 21.4%,0.0% 14.3%,7.0% 7.1%);box-shadow:none;background:var(--c);transform:rotate(-4deg)}
+.fabric-strip span:nth-child(even)::before{transform:rotate(5deg)}
+.fabric-strip span{font:italic 400 1.75rem/1 var(--accent);letter-spacing:0;color:var(--ink)}
+.usp::after{border-color:#ff5a3655}
+.fabric-strip{margin:0 0 clamp(50px,7vw,90px)}
+.fabric-strip span::before{content:""}
