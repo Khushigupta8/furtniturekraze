@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="FurnitureKraze">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fk.css?v=73f414d4">
+<link rel="stylesheet" href="assets/fk.css?v=5058c97e">
 <link rel="preload" href="api/storefront" as="fetch" crossorigin="anonymous">
 </head>
 <body data-page="home">
@@ -91,6 +91,18 @@
     </div>
   </section>
 
+
+  <!-- BESTSELLERS RAIL -->
+  <section class="nx-sec nx-light nx-best" aria-labelledby="bestH">
+    <div class="wrap">
+      <div class="nx-row-head">
+        <div><p class="nx-k" data-reveal>Bestsellers</p><h2 id="bestH" class="nx-h2 split" data-split>Most loved this season.</h2></div>
+        <div class="nx-row-tools"><a class="nx-link" href="shop.html">Shop all beds <span>→</span></a><button class="nx-rb" id="bestPrev" aria-label="Scroll back">←</button><button class="nx-rb" id="bestNext" aria-label="Scroll forward">→</button></div>
+      </div>
+    </div>
+    <div class="nx-rail" id="bestRail"></div>
+  </section>
+
   <!-- SPOTLIGHT (real 3D models) -->
   <section class="nx-spot" id="spot" aria-labelledby="spotH">
     <div class="nx-spot-stage"><div id="spotCanvas" aria-label="3D model of the bed. Drag to turn it."></div><img class="nx-spot-fallback" src="assets/img/dk-spot.webp" alt="" hidden><span class="nx-spot-hint">Real 3D model · drag to turn</span></div>
@@ -109,8 +121,38 @@
     </div>
   </section>
 
+
+  <!-- HOW IT'S MADE -->
+  <section class="nx-sec nx-steps" aria-labelledby="stepsH">
+    <div class="wrap">
+      <div class="nx-row-head"><div><p class="nx-k" data-reveal>Made to order</p><h2 id="stepsH" class="nx-h2 split" data-split>From your choice to your door.</h2></div><p class="nx-p" data-reveal>Every bed is built for one bedroom only: yours. Here is how it gets there.</p></div>
+      <ol class="nx-step-list">
+        <li data-reveal><span>01</span><b>Choose your frame</b><p>Ottoman, divan, wingback or upholstered, with the headboard height you want.</p></li>
+        <li data-reveal style="--d:.08s"><span>02</span><b>Pick size and fabric</b><p>Single to Super King in any of 52 fabrics. Free swatches if you want to see them first.</p></li>
+        <li data-reveal style="--d:.16s"><span>03</span><b>We build it by hand</b><p>Cut, padded and upholstered in the UK on a solid hardwood frame.</p></li>
+        <li data-reveal style="--d:.24s"><span>04</span><b>Delivered to your room</b><p>Free UK delivery, with optional assembly and old-bed recycling.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CRAFT + NUMBERS -->
+  <section class="nx-craft" aria-labelledby="craftH">
+    <figure class="nx-craft-img" data-reveal="scale"><img src="assets/img/dk-craft.webp" alt="Upholsterer stretching velvet over a padded headboard" loading="lazy"></figure>
+    <div class="nx-craft-in">
+      <p class="nx-k" data-reveal>The workshop</p>
+      <h2 id="craftH" class="nx-h2 split" data-split>Built by hand, built to last.</h2>
+      <p class="nx-p" data-reveal>Solid hardwood frames, hand-finished upholstery and a three-year guarantee on every bed. No flat-pack, no shortcuts.</p>
+      <dl class="nx-nums">
+        <div data-reveal><dt>52</dt><dd>fabrics to choose from</dd></div>
+        <div data-reveal style="--d:.08s"><dt>117</dt><dd>beds and bedroom pieces</dd></div>
+        <div data-reveal style="--d:.16s"><dt>3 yrs</dt><dd>warranty on every frame</dd></div>
+        <div data-reveal style="--d:.24s"><dt>£0</dt><dd>UK delivery</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- MATERIALS -->
-  <section class="nx-sec nx-mat" aria-labelledby="matH">
+  <section class="nx-sec nx-light nx-mat" aria-labelledby="matH">
     <div class="wrap nx-mat-in">
       <div class="nx-mat-head">
         <h2 id="matH" class="nx-h2 split" data-split>Materials matter.</h2>
@@ -127,6 +169,25 @@
     </div>
   </section>
 
+
+  <!-- SEE IT IN YOUR ROOM -->
+  <section class="nx-sec nx-ar" aria-labelledby="arH">
+    <div class="wrap nx-ar-in">
+      <figure class="nx-ar-img" data-reveal="scale"><img src="assets/img/dk-banner-sofia.webp" alt="Navy Sofia Sleigh bed in a warm bedroom" loading="lazy"></figure>
+      <div>
+        <p class="nx-k" data-reveal>3D and AR</p>
+        <h2 id="arH" class="nx-h2 split" data-split>See it in your room first.</h2>
+        <p class="nx-p" data-reveal>Spin any bed in 360°, open the storage, try every fabric, then place it on your own bedroom floor with your phone camera before you buy.</p>
+        <ul class="nx-ticks" data-reveal>
+          <li>Real 3D models of our beds</li>
+          <li>Recolour in any of 52 fabrics</li>
+          <li>AR on iPhone and Android</li>
+        </ul>
+        <div class="nx-ctas" data-reveal><a href="studio.html" class="nx-btn">Open the 3D studio</a><a href="showroom.html" class="nx-btn line">360° showroom</a></div>
+      </div>
+    </div>
+  </section>
+
   <!-- REVIEWS (shown only when live reviews exist) -->
   <section class="nx-sec nx-rv" aria-labelledby="rvH">
     <div class="wrap nx-rv-in">
@@ -139,7 +200,7 @@
   <section class="nx-sec nx-explore" aria-label="Explore">
     <div class="wrap teasers">
       <a class="teaser" href="studio.html" data-reveal><img src="assets/img/dk-spot.webp" alt="" loading="lazy"><span><small>3D studio</small><b>Design your own bed</b><i>Frame, headboard, fabric, size →</i></span></a>
-      <a class="teaser" href="showroom.html" data-reveal style="--d:.08s"><img src="assets/img/dk-banner-sofia.webp" alt="" loading="lazy" style="object-position:75% 50%"><span><small>360° showroom</small><b>Walk around our beds</b><i>Drag to look around →</i></span></a>
+      <a class="teaser" href="showroom.html" data-reveal style="--d:.08s"><img src="assets/img/dk-hero.webp" alt="" loading="lazy" style="object-position:78% 50%"><span><small>360° showroom</small><b>Walk around our beds</b><i>Drag to look around →</i></span></a>
       <a class="teaser" href="mattresses.html" data-reveal style="--d:.16s"><img src="assets/img/dk-upholstered.webp" alt="" loading="lazy"><span><small>Mattresses</small><b>Pocket-sprung &amp; memory</b><i>Shop mattresses →</i></span></a>
     </div>
   </section>
@@ -183,6 +244,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>window.ROOT="";</script>
 <script defer src="assets/fk-data.js?v=313192ca"></script>
-<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=994dbdcc fk-ui.js?v=dfaf2a9c"></script>
+<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=994dbdcc fk-ui.js?v=aa996ba9"></script>
 </body>
 </html>

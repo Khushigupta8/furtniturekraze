@@ -245,6 +245,13 @@ pages.home=()=>{
   const setMH=()=>document.documentElement.style.setProperty('--mastH',$('#mast').offsetHeight+'px');setMH();addEventListener('resize',setMH);
   // hero 'shown' tag follows the live catalogue (price, link)
   (()=>{const p=CATALOG.find(x=>/imperial velvet/i.test(x.n));const el=$('#heroShown');if(!el)return;if(!p){el.hidden=true;return}el.href=purl(p);el.querySelector('span').textContent='From '+money(p.p)+' →'})();
+  // bestsellers rail: real products, biggest saving first
+  (()=>{const el=$('#bestRail');if(!el)return;
+   const items=CATALOG.filter(p=>p.im.length&&['ottoman','wingback','divan','upholstered','sleigh','ambassador'].includes(p.t)).sort((a,b)=>b.save-a.save).slice(0,12);
+   el.innerHTML=items.map(p=>`<a class="nx-pc" href="${purl(p)}"><span class="nx-pc-img"><img src="${pimg(p,0,'m')}" alt="${esc(p.n)}" loading="lazy">${p.r?`<i>Save ${money(p.r-p.p)}</i>`:''}${p.g?'<em>3D</em>':''}</span><small>${TYPE_LABEL[p.t]||''}</small><b>${esc(p.n.replace(/\s+/g,' '))}</b><span class="nx-pc-p">${money(p.p)}${p.r?` <s>${money(p.r)}</s>`:''}</span></a>`).join('');
+   const step=()=>Math.max(260,el.clientWidth*.7);
+   $('#bestPrev').onclick=()=>el.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+   $('#bestNext').onclick=()=>el.scrollBy({left:step(),behavior:reduce?'auto':'smooth'})})();
   // collection card counts
   $$('#nxCards [data-g]').forEach(el=>{const g=GROUPS.find(x=>x[0]===el.dataset.g);if(g){const n=CATALOG.filter(p=>g[2].includes(p.t)).length;el.textContent=n+' styles'}});
   // reviews (section hides when none are live)
