@@ -1590,7 +1590,7 @@ body[data-page="home"] header.mast:not(.scrolled){box-shadow:none;border:0}
 
 
 /* =================== nocturne v2: brass, bottle green, stone bands, longer home (Dec 18) =================== */
-:root{--camel:#c8a06a;--brass:#c8a06a;--brass-2:#e2c28f;--forest:#16231d;--forest-2:#1f3129;--stone:#efe8de;--stone-2:#e4dacc;--stone-ink:#221a15;--stone-mute:#6d5f55}
+:root{--camel:#c8a06a;--brass:#c8a06a;--brass-2:#e2c28f;--forest:#16231d;--forest-2:#1f3129;--stone:#efe8de;--stone-2:#e4dacc;--stone-ink:#3d3027;--stone-mute:#6d5f55}
 .nx-btn{background:linear-gradient(135deg,#d9b57f,#b88c55);border-color:#c8a06a}
 .nx-btn:hover{background:linear-gradient(135deg,#e8c897,#c99c63);border-color:#e2c28f}
 .nx-btn.line{background:transparent}
@@ -1686,10 +1686,10 @@ footer .news .btn.light:hover{color:#17120e}
 
 /* =================== three colours only: espresso, ivory, brass (Dec 18) =================== */
 :root{
-  --dk:#16110e; --dk-2:#16110e; --dk-3:#221a15; --night:#16110e; --night-2:#221a15;
+  --dk:#3d3027; --dk-2:#3d3027; --dk-3:#3d3027; --night:#3d3027; --night-2:#3d3027;
   --stone:#f3ede4; --stone-2:#f3ede4; --paper:#f3ede4; --paper-2:#ebe3d8; --sand:#ebe3d8;
   --brass:#c8a06a; --brass-2:#c8a06a; --camel:#c8a06a; --gold:#a57a46; --gold-3:#c8a06a;
-  --cream:#f3ede4; --cream-2:#b8ab9c;
+  --cream:#f3ede4; --cream-2:#d2c5b5;
 }
 .nx-btn{background:#c8a06a;border-color:#c8a06a}
 .nx-btn:hover{background:#d8b583;border-color:#d8b583}
@@ -1697,27 +1697,27 @@ footer .news .btn.light:hover{color:#17120e}
 .nx-k,.nx-light .nx-k,.nx-pc small{color:#a57a46}
 body[data-page="home"] .nx-k{color:#c8a06a}
 body[data-page="home"] .nx-light .nx-k{color:#a57a46}
-.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#3a2c22 0%,#231a15 45%,#16110e 78%)}
-.nx-ar{background:#16110e}
-.nx-craft,.nx-rv,.nx-cols{background:#16110e}
+.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#3a2c22 0%,#231a15 45%,#3d3027 78%)}
+.nx-ar{background:#3d3027}
+.nx-craft,.nx-rv,.nx-cols{background:#3d3027}
 .nx-pc-img{background:#ebe3d8}
-.nx-pc-img i{background:#16110e;color:#c8a06a}
+.nx-pc-img i{background:#3d3027;color:#c8a06a}
 .nx-nums dt,.nx-step-list span{color:#c8a06a}
-.announce{background:#16110e}
+.announce{background:#3d3027}
 
 /* =================== lighter dark tone + mobile menu rebuild (Dec 18) =================== */
-:root{--dk:#2a211b;--dk-2:#2a211b;--dk-3:#3a2e25;--night:#2a211b;--night-2:#3a2e25;--dk-line:#ffffff1c}
-.nx-craft,.nx-rv,.nx-cols,.nx-ar,.nx-steps,.nx-explore,.nx-usps,body[data-page="home"],footer,.announce{background:#2a211b}
-.announce{background:#221a15}
-.nx-hero::before{background:linear-gradient(90deg,#1c1511d9 0%,#1c15119c 34%,#1c151100 62%),linear-gradient(0deg,#2a211b 0%,#2a211b00 22%),linear-gradient(180deg,#1c151180 0%,#1c151100 22%)}
-.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#4a3a2e 0%,#34291f 45%,#2a211b 78%)}
-.nx-card::after,.nx-mats figure::after,.nx-explore .teaser::after{background:linear-gradient(180deg,#1c151100 45%,#1c1511e0 100%)}
-.nx-shown{background:#2a211b}
-@media (max-width:640px){.nx-hero::before{background:linear-gradient(180deg,#1c151199 0,#1c151100 22%,#1c151100 calc(min(58vh,460px) - 140px),#2a211b min(58vh,460px))}}
+:root{--dk:#4a3a2f;--dk-2:#4a3a2f;--dk-3:#5a4739;--night:#4a3a2f;--night-2:#5a4739;--dk-line:#ffffff1c}
+.nx-craft,.nx-rv,.nx-cols,.nx-ar,.nx-steps,.nx-explore,.nx-usps,body[data-page="home"],footer,.announce{background:#4a3a2f}
+.announce{background:#3d3027}
+.nx-hero::before{background:linear-gradient(90deg,#33281fd9 0%,#33281f9c 34%,#33281f00 62%),linear-gradient(0deg,#4a3a2f 0%,#4a3a2f00 22%),linear-gradient(180deg,#33281f80 0%,#33281f00 22%)}
+.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#6e5645 0%,#574436 45%,#4a3a2f 78%)}
+.nx-card::after,.nx-mats figure::after,.nx-explore .teaser::after{background:linear-gradient(180deg,#33281f00 45%,#33281fe0 100%)}
+.nx-shown{background:#4a3a2f}
+@media (max-width:640px){.nx-hero::before{background:linear-gradient(180deg,#33281f99 0,#33281f00 22%,#33281f00 calc(min(58vh,460px) - 140px),#4a3a2f min(58vh,460px))}}
 
 @media (max-width:1060px){
-  header.mast:has(nav.open){background:#2a211b}
-  nav.main.open{left:0;right:0;top:0;bottom:0;width:auto;box-shadow:none;background:#2a211b!important;color:#f3ede4;padding:84px var(--gutter) 28px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;overflow-y:auto}
+  header.mast:has(nav.open){background:#4a3a2f}
+  nav.main.open{left:0;right:0;top:0;bottom:0;width:auto;box-shadow:none;background:#4a3a2f!important;color:#f3ede4;padding:84px var(--gutter) 28px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;overflow-y:auto}
   nav.main.open>a,nav.main.open .dd>a{display:flex;justify-content:space-between;align-items:center;font:400 1.45rem/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:#f3ede4;padding:17px 0;border-bottom:1px solid #ffffff1c;text-align:left}
   nav.main.open>a::after,nav.main.open .dd>a::after{content:"→";position:static;transform:none;background:none;height:auto;font:400 1rem var(--sans);color:#c8a06a}
   nav.main.open .dd{flex-direction:column;align-items:stretch}
@@ -1726,13 +1726,13 @@ body[data-page="home"] .nx-light .nx-k{color:#a57a46}
   nav.main.open .dd-menu .dd-col b,nav.main.open .dd-menu .dd-col+.dd-col{display:none}
   nav.main.open .dd-menu .dd-col a{font:400 .8rem/1 var(--sans);letter-spacing:.04em;text-transform:none;padding:10px 14px;border:1px solid #ffffff33;border-radius:2px;color:#f3ede4;background:#ffffff0a}
   nav.main.open .dd-menu .dd-col a:hover{border-color:#c8a06a;color:#c8a06a}
-  nav.main.open .dd-menu .dd-feat{display:flex;justify-content:center;margin-top:14px;padding:15px;background:#c8a06a;color:#2a211b;font:500 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
+  nav.main.open .dd-menu .dd-feat{display:flex;justify-content:center;margin-top:14px;padding:15px;background:#c8a06a;color:#4a3a2f;font:500 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
   nav.main.open .dd-menu .dd-feat img{display:none}
-  nav.main.open::after{content:"Free UK delivery · 3-year warranty · Handmade in the UK";display:block;margin-top:auto;padding-top:26px;font:400 .74rem/1.5 var(--sans);letter-spacing:.04em;color:#b8ab9c;position:static;background:none;height:auto;transform:none}
+  nav.main.open::after{content:"Free UK delivery · 3-year warranty · Handmade in the UK";display:block;margin-top:auto;padding-top:26px;font:400 .74rem/1.5 var(--sans);letter-spacing:.04em;color:#d2c5b5;position:static;background:none;height:auto;transform:none}
 }
 @media (max-width:1060px){
-  body.menu-open header.mast,body.menu-open header.mast.scrolled{background:#2a211b}
+  body.menu-open header.mast,body.menu-open header.mast.scrolled{background:#4a3a2f}
   body.menu-open .wordmark{position:relative;z-index:101}
   nav.main.open>a::after,nav.main.open .dd>a::after{display:inline!important;opacity:1!important;width:auto!important}
 }
-body[data-page="home"] .search,body[data-page="home"] .drawer{color:#2a211b}
+body[data-page="home"] .search,body[data-page="home"] .drawer{color:#4a3a2f}
