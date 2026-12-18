@@ -242,71 +242,43 @@ const pages={};
 
 /* ---------- HOME ---------- */
 pages.home=()=>{
-  // ribbon
-  const pick=CATALOG.filter(p=>p.im.length&&['ottoman','wingback','divan','upholstered','ambassador','sleigh'].includes(p.t)).sort((a,b)=>b.save-a.save).slice(0,16);
-  const html=pick.map(p=>`<a href="${purl(p)}"><figure><img src="${pimg(p)}" alt="${esc(p.n)}" loading="lazy"><figcaption><span>${esc(p.n)}</span><b>${money(p.p)}</b></figcaption></figure></a>`).join('');
-  $('#ribbon').innerHTML=html+html;
-  // collections
-  const defs=[['ottoman','Ottoman Beds','Lift-up storage',LOCAL.hero],['divan','Divan Beds','Drawers & headboards',null],['wingback','Wingback Beds','Statement headboards',null],['upholstered','Upholstered Beds','Soft, tailored frames',LOCAL.layered],['mattress','Mattresses','Pocket-sprung & memory',null],['box','Storage Boxes','Blanket & toy boxes',null]];
-  const colRows=defs.map(([g,t,s,im],i)=>{const types=GROUPS.find(x=>x[0]===g)[2];const items=CATALOG.filter(p=>types.includes(p.t));const src=im||pimg(items.find(p=>p.im.length),0,'m');return{g,t,s,src,n:items.length,i}});
-  $('#cols').innerHTML=`<ol class="cidx">${colRows.map(r=>`<li><a class="crow" data-reveal style="--d:${r.i*.06}s" href="${curl(r.g)}" data-i="${r.i}"><span class="cn">${String(r.i+1).padStart(2,'0')}</span><span class="ct">${r.t}</span><span class="cs">${r.s}</span><span class="cc">${r.n} styles</span><img class="cth" src="${r.src}" alt="" loading="lazy"></a></li>`).join('')}</ol><figure class="cprev" data-reveal><img id="cprevImg" src="${colRows[0].src}" alt=""><figcaption><span id="cprevN">01</span><span id="cprevT">${colRows[0].t}</span></figcaption></figure>`;
-  (()=>{const im=$('#cprevImg');let cur=0,tm;const show=i=>{if(i===cur)return;cur=i;const r=colRows[i];im.classList.add('swap');clearTimeout(tm);tm=setTimeout(()=>{im.src=r.src;$('#cprevN').textContent=String(i+1).padStart(2,'0');$('#cprevT').textContent=r.t;const on=()=>im.classList.remove('swap');if(im.complete)on();else im.onload=on},180)};
-   $$('#cols .crow').forEach(a=>{const i=+a.dataset.i;a.addEventListener('mouseenter',()=>show(i));a.addEventListener('focus',()=>show(i))});
-   colRows.forEach(r=>{const x=new Image();x.src=r.src})})();
-  observe($('#cols'));
-  // coverflow
-  (()=>{const items=CATALOG.filter(p=>p.im.length&&['ottoman','wingback','divan','sleigh','ambassador','upholstered'].includes(p.t)).sort((a,b)=>b.save-a.save).slice(0,12);
-   const ringEl=$('#flowRing'),N=items.length,step=360/N;let rot=0,target=0,drag=null;
-   ringEl.innerHTML=items.map((p,i)=>`<a class="flow-card" href="${purl(p)}" style="transform:rotateY(${i*step}deg) translateZ(var(--R))"><div class="ph"><img src="${pimg(p,0,'m')}" alt="${esc(p.n)}" loading="lazy" draggable="false"></div><div class="cp"><b>${esc(p.n)}</b><small>${TYPE_LABEL[p.t]} · ${money(p.p)}${p.r?' · was '+money(p.r):''}</small></div></a>`).join('');
-   const cards=[...ringEl.children];const flow=$('#flow');const mobile=()=>innerWidth<=640;
-   const setR=()=>{const w=cards[0].offsetWidth||260;ringEl.style.setProperty('--R',Math.round(w/2/Math.tan(Math.PI/N)*1.12)+'px')};setR();addEventListener('resize',setR);
-   let moved=0;flow.addEventListener('pointerdown',e=>{if(mobile())return;drag={x:e.clientX,t:target};moved=0});
-   addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.abs(dx);target=drag.t+dx*.25});
-   addEventListener('pointerup',()=>{if(!drag)return;drag=null;target=Math.round(target/step)*step});
-   flow.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
-   $('#flowPrev').onclick=()=>target=Math.round(target/step)*step+step;$('#flowNext').onclick=()=>target=Math.round(target/step)*step-step;
-   let last=performance.now(),idle=0;
-   const tick=t=>{const dt=t-last;last=t;if(!mobile()){if(!drag){idle+=dt;if(idle>3500&&!reduce){target-=step;idle=0}}else idle=0;rot+=(target-rot)*.08;ringEl.style.transform=`translateZ(calc(var(--R) * -1)) rotateY(${rot}deg)`;
-    const front=((Math.round(-rot/step)%N)+N)%N;cards.forEach((c,i)=>c.classList.toggle('dim',i!==front))}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
-  // reviews + fabric strip
-  (()=>{const R=window.FK_REVIEWS||[];if(!R.length){const sec=$('#quote')&&$('#quote').closest('section');if(sec)sec.hidden=true}else{
+  const setMH=()=>document.documentElement.style.setProperty('--mastH',$('#mast').offsetHeight+'px');setMH();addEventListener('resize',setMH);
+  // hero 'shown' tag follows the live catalogue (price, link)
+  (()=>{const p=CATALOG.find(x=>/imperial velvet/i.test(x.n));const el=$('#heroShown');if(!el)return;if(!p){el.hidden=true;return}el.href=purl(p);el.querySelector('span').textContent='From '+money(p.p)+' →'})();
+  // collection card counts
+  $$('#nxCards [data-g]').forEach(el=>{const g=GROUPS.find(x=>x[0]===el.dataset.g);if(g){const n=CATALOG.filter(p=>g[2].includes(p.t)).length;el.textContent=n+' styles'}});
+  // reviews (section hides when none are live)
+  (()=>{const R=window.FK_REVIEWS||[];const sec=$('#quote').closest('section');if(!R.length){sec.hidden=true;return}
    let i=0;const dots=$('#rvDots');dots.innerHTML=R.map((_,j)=>`<button aria-label="Review ${j+1}"></button>`).join('');
    const show=j=>{i=j;const q=$('#quote');q.classList.add('out');setTimeout(()=>{q.textContent='“'+R[i][0]+'”';$('#whoN').textContent=R[i][1];$('#whoP').textContent=R[i][2];$('#whoI').textContent=R[i][1][0];q.classList.remove('out')},300);[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))};
-   dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});show(0);if(R.length>1)setInterval(()=>show((i+1)%R.length),6000)}
-   const ranges=['Plush','Crush','Lusso','Maurice','Naples','Teddy','Tipton','Marble','Wool'];const col={Plush:'#7d8790',Crush:'#b9bcc0',Lusso:'#a38f7d',Maurice:'#2f6b6a',Naples:'#e9dfcb',Teddy:'#f0e8da',Tipton:'#c9b593',Marble:'#cbbca5',Wool:'#6f777e'};
-   $('#fabricStrip').innerHTML=[...ranges,...ranges,...ranges,...ranges].map(r=>`<span style="--c:${col[r]}">${r}</span>`).join('')})();
-  if(!HAS3D){$('#heroCanvas').innerHTML=`<img src="${LOCAL.hero}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;return}
-  // hero room
-  const heroStage=new Stage($('#heroCanvas'),{lockTarget:true,mfit:1.32,auto:true,sway:.42,yaw:-.5,yawMin:-1.15,yawMax:1.15,pitch:.2,fit:.82,ground:0,shift:.2,wheel:false});
-  addHeroRoom(heroStage);
-  const heroP=CATALOG.find(p=>p.g&&/sienna upholstered bed/i.test(p.n))||CATALOG.find(p=>p.g)||CATALOG.find(p=>p.t==='ottoman');
-  const heroCols=['Plush Steel','Plush Marine','Plush Green','Teddy Cream','Lusso Mink','Plush Turmeric','Crush Black'];
-  let heroCol=(SPEC[heroP.s]||{}).col||heroCols[0],heroModel=null,heroTinted=false;
-  $('#heroLift').hidden=!!heroP.g;if($('.hint-s'))$('.hint-s').textContent=heroP.g?'Real 3D model · drag to look around':'Drag to look around';
-  const setHero=async()=>{let m;if(heroP.g){heroModel=heroModel||await loadGLB(ROOT+heroP.g);m=heroModel;if(heroTinted)m.userData.tint(FABRICS[heroCol],FABRICS[(SPEC[heroP.s]||{}).col])}else m=modelFor(heroP,{size:'King',color:heroCol});
-    if(heroStage.model!==m)heroStage.setModel(m);heroStage.placeDressing(m.userData.W);heroStage.target.set(0,.62,-.15);
-    $('#heroName').textContent=heroP.n;$('#heroMeta').textContent=`${heroCol} · King · from ${money(heroP.p)}`;$$('#heroSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===heroCol))};
-  $('#heroSw').innerHTML=heroCols.map(c=>`<button data-c="${c}" style="--c:${FABRICS[c]}" title="${c}" aria-label="${c}"></button>`).join('');
-  $('#heroSw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){heroCol=b.dataset.c;heroTinted=true;setHero()}});
-  $('#heroProd').href=purl(heroP);$('#heroProd').addEventListener('click',()=>store.set('fk-pre',{s:heroP.s,color:heroCol}));
-  setHero();
-  heroStage.onInteract=()=>{heroStage.o.auto=false;clearTimeout(heroStage.rt);heroStage.rt=setTimeout(()=>{heroStage.o.auto=true;heroStage.swayT=Math.asin(Math.max(-1,Math.min(1,(heroStage.yaw-heroStage.o.yaw)/heroStage.o.sway)))/.22},3500)};
-  $('#heroLift').onclick=e=>{heroStage.manualLift=true;heroStage.openT=heroStage.openT>.5?0:1;e.currentTarget.setAttribute('aria-pressed',heroStage.openT>.5);e.currentTarget.textContent=heroStage.openT>.5?'Close the storage':'Lift the storage'};
-  scrollHooks.push(()=>{if(!heroStage.manualLift){const hr=$('.hero').getBoundingClientRect();heroStage.openT=Math.min(1,Math.max(0,-hr.top/(hr.height*.45)))}});
-  const whenNear=(el,fn)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{rootMargin:'400px'});o.observe(el)};
-  whenNear($('#showpiece'),()=>{
-  const showStage=new Stage($('#showCanvas'),{auto:false,interactive:false,yaw:-1.2,pitch:.22,fit:1.0,ground:.16});
-  const showP=CATALOG.find(p=>p.g&&/imperial velvet/i.test(p.n));
-  if(showP){loadGLB(ROOT+showP.g).then(m=>showStage.setModel(m));if($('#showLink'))$('#showLink').href=purl(showP)}
-  else showStage.setModel(buildModel('wingback',{color:FABRICS['Plush Turmeric'],fabric:'Plush Turmeric',size:'King',spec:Object.assign(defaultSpec('wingback','diamond'),{fb:'high',fbp:'diamond',rail:'diamond',hh:1.55})}));
-  scrollHooks.push(()=>{const r=$('#showpiece').getBoundingClientRect();const k=Math.min(1,Math.max(0,1-(r.top+r.height)/(innerHeight+r.height)));showStage.yaw=-1.6+k*2.6;showStage.pitch=.12+k*.25;$('#showpiece .word').style.transform=`translate(calc(-50% + ${(k-.5)*-120}px),-62%)`});
-  onScroll()});
-  whenNear($('#layers'),()=>{
-  const layerStage=new Stage($('#layersCanvas'),{auto:false,interactive:false,yaw:-.9,pitch:.35,fit:.9,ground:.18});
-  layerStage.setModel(buildModel('mattress',{size:'Double'}));
-  scrollHooks.push(()=>{const lp=progressOf($('#layers'));layerStage.exT=Math.min(1,lp*1.6);layerStage.yaw=-.9+lp*1.4;layerStage.pitch=.35+lp*.25;const li=Math.min(4,Math.floor(lp*5.5));$$('#layerList li').forEach((el,i)=>el.classList.toggle('on',lp>0.02&&i===4-li||lp>.9))});
-  onScroll()});
-  startLoop();
+   dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});show(0);if(R.length>1)setInterval(()=>show((i+1)%R.length),6000)})();
+  // spotlight: real 3D models of four beds
+  const want=[/imperial velvet/i,/cidra/i,/sienna upholstered/i,/sofia sleigh/i];
+  let list=want.map(r=>CATALOG.find(p=>p.g&&r.test(p.n))).filter(Boolean);
+  if(list.length<2)list=CATALOG.filter(p=>p.g).slice(0,4);
+  const cols=['Plush Steel','Plush Marine','Plush Green','Teddy Cream','Lusso Mink','Plush Turmeric','Crush Black'];
+  const pad=n=>String(n).padStart(2,'0');$('#spotN').textContent=pad(list.length);
+  const blurb=p=>{const d=(p.d||'').replace(/\s+/g,' ').trim();const m=d.match(/^(.{40,170}?[.!])\s/);return m?m[1]:d.slice(0,150)+(d.length>150?'…':'')};
+  let idx=0,stage=null,col=null,tinted=false;const cache={};
+  const native=p=>(SPEC[p.s]||{}).col;
+  const paint=async()=>{const p=list[idx];
+    $('#spotI').textContent=pad(idx+1);$('#spotName').textContent=p.n.replace(/\s+/g,' ');$('#spotDesc').textContent=blurb(p);$('#spotType').textContent=TYPE_LABEL[p.t]||'Bed';
+    $('#spotPrice').textContent='From '+money(p.p);$('#spotLink').href=purl(p);
+    const opts=[native(p),...cols].filter((c,i,a)=>c&&FABRICS[c]&&a.indexOf(c)===i).slice(0,6);if(!tinted)col=native(p)||null;
+    $('#spotSw').innerHTML=opts.map(c=>`<button data-c="${c}" style="--c:${FABRICS[c]}" title="${c}" aria-label="${c}" aria-pressed="${c===col}"></button>`).join('');
+    $('#spotCol').textContent=col||'As shown';
+    if(!stage)return;const m=cache[p.s]||(cache[p.s]=await loadGLB(ROOT+p.g));if(list[idx]!==p)return;
+    if(m.userData.tint&&tinted&&col)m.userData.tint(FABRICS[col],FABRICS[native(p)]);
+    if(stage.model!==m){stage.setModel(m);stage.yaw=-.75}};
+  $('#spotSw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;col=b.dataset.c;tinted=true;paint()});
+  $('#spotLink').addEventListener('click',()=>store.set('fk-pre',{s:list[idx].s,color:col}));
+  const go=d=>{idx=(idx+d+list.length)%list.length;col=null;tinted=false;paint()};
+  $('#spotPrev').onclick=()=>go(-1);$('#spotNext').onclick=()=>go(1);
+  paint();
+  if(!HAS3D){$('.nx-spot-fallback').hidden=false;$('.nx-spot-hint').hidden=true;return}
+  const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();
+    stage=new Stage($('#spotCanvas'),{auto:true,speed:.18,yaw:-.75,pitch:.2,fit:.86,ground:.5,wheel:false});paint();startLoop()},{rootMargin:'300px'});
+  o.observe($('#spot'));
 };
 
 /* ---------- SHOP / CATEGORY ---------- */
