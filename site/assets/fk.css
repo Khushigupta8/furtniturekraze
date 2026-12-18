@@ -1683,3 +1683,24 @@ footer .news .btn.light::before{background:#e2c28f}
 footer .news .btn.light:hover{color:#17120e}
 .nx-rail{padding:0 var(--gutter) 10px;scroll-padding-inline:var(--gutter)}
 .nx-rail::before,.nx-rail::after{content:none}
+
+/* =================== three colours only: espresso, ivory, brass (Dec 18) =================== */
+:root{
+  --dk:#16110e; --dk-2:#16110e; --dk-3:#221a15; --night:#16110e; --night-2:#221a15;
+  --stone:#f3ede4; --stone-2:#f3ede4; --paper:#f3ede4; --paper-2:#ebe3d8; --sand:#ebe3d8;
+  --brass:#c8a06a; --brass-2:#c8a06a; --camel:#c8a06a; --gold:#a57a46; --gold-3:#c8a06a;
+  --cream:#f3ede4; --cream-2:#b8ab9c;
+}
+.nx-btn{background:#c8a06a;border-color:#c8a06a}
+.nx-btn:hover{background:#d8b583;border-color:#d8b583}
+.nx-btn.line{background:transparent}
+.nx-k,.nx-light .nx-k,.nx-pc small{color:#a57a46}
+body[data-page="home"] .nx-k{color:#c8a06a}
+body[data-page="home"] .nx-light .nx-k{color:#a57a46}
+.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#3a2c22 0%,#231a15 45%,#16110e 78%)}
+.nx-ar{background:#16110e}
+.nx-craft,.nx-rv,.nx-cols{background:#16110e}
+.nx-pc-img{background:#ebe3d8}
+.nx-pc-img i{background:#16110e;color:#c8a06a}
+.nx-nums dt,.nx-step-list span{color:#c8a06a}
+.announce{background:#16110e}
