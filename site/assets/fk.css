@@ -1704,3 +1704,35 @@ body[data-page="home"] .nx-light .nx-k{color:#a57a46}
 .nx-pc-img i{background:#16110e;color:#c8a06a}
 .nx-nums dt,.nx-step-list span{color:#c8a06a}
 .announce{background:#16110e}
+
+/* =================== lighter dark tone + mobile menu rebuild (Dec 18) =================== */
+:root{--dk:#2a211b;--dk-2:#2a211b;--dk-3:#3a2e25;--night:#2a211b;--night-2:#3a2e25;--dk-line:#ffffff1c}
+.nx-craft,.nx-rv,.nx-cols,.nx-ar,.nx-steps,.nx-explore,.nx-usps,body[data-page="home"],footer,.announce{background:#2a211b}
+.announce{background:#221a15}
+.nx-hero::before{background:linear-gradient(90deg,#1c1511d9 0%,#1c15119c 34%,#1c151100 62%),linear-gradient(0deg,#2a211b 0%,#2a211b00 22%),linear-gradient(180deg,#1c151180 0%,#1c151100 22%)}
+.nx-spot{background:radial-gradient(60% 75% at 36% 58%,#4a3a2e 0%,#34291f 45%,#2a211b 78%)}
+.nx-card::after,.nx-mats figure::after,.nx-explore .teaser::after{background:linear-gradient(180deg,#1c151100 45%,#1c1511e0 100%)}
+.nx-shown{background:#2a211b}
+@media (max-width:640px){.nx-hero::before{background:linear-gradient(180deg,#1c151199 0,#1c151100 22%,#1c151100 calc(min(58vh,460px) - 140px),#2a211b min(58vh,460px))}}
+
+@media (max-width:1060px){
+  header.mast:has(nav.open){background:#2a211b}
+  nav.main.open{left:0;right:0;top:0;bottom:0;width:auto;box-shadow:none;background:#2a211b!important;color:#f3ede4;padding:84px var(--gutter) 28px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;overflow-y:auto}
+  nav.main.open>a,nav.main.open .dd>a{display:flex;justify-content:space-between;align-items:center;font:400 1.45rem/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:#f3ede4;padding:17px 0;border-bottom:1px solid #ffffff1c;text-align:left}
+  nav.main.open>a::after,nav.main.open .dd>a::after{content:"→";position:static;transform:none;background:none;height:auto;font:400 1rem var(--sans);color:#c8a06a}
+  nav.main.open .dd{flex-direction:column;align-items:stretch}
+  nav.main.open .dd-menu{display:block!important;position:static;opacity:1;visibility:visible;transform:none;padding:14px 0 18px;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;box-shadow:none;background:none}
+  nav.main.open .dd-menu .dd-col:first-child{display:flex;flex-wrap:wrap;gap:8px}
+  nav.main.open .dd-menu .dd-col b,nav.main.open .dd-menu .dd-col+.dd-col{display:none}
+  nav.main.open .dd-menu .dd-col a{font:400 .8rem/1 var(--sans);letter-spacing:.04em;text-transform:none;padding:10px 14px;border:1px solid #ffffff33;border-radius:2px;color:#f3ede4;background:#ffffff0a}
+  nav.main.open .dd-menu .dd-col a:hover{border-color:#c8a06a;color:#c8a06a}
+  nav.main.open .dd-menu .dd-feat{display:flex;justify-content:center;margin-top:14px;padding:15px;background:#c8a06a;color:#2a211b;font:500 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
+  nav.main.open .dd-menu .dd-feat img{display:none}
+  nav.main.open::after{content:"Free UK delivery · 3-year warranty · Handmade in the UK";display:block;margin-top:auto;padding-top:26px;font:400 .74rem/1.5 var(--sans);letter-spacing:.04em;color:#b8ab9c;position:static;background:none;height:auto;transform:none}
+}
+@media (max-width:1060px){
+  body.menu-open header.mast,body.menu-open header.mast.scrolled{background:#2a211b}
+  body.menu-open .wordmark{position:relative;z-index:101}
+  nav.main.open>a::after,nav.main.open .dd>a::after{display:inline!important;opacity:1!important;width:auto!important}
+}
+body[data-page="home"] .search,body[data-page="home"] .drawer{color:#2a211b}
