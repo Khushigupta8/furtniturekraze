@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FurnitureKraze | Colour options preview</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Handmade divan, ottoman, wingback and upholstered beds, made to order in the UK. See every bed in 3D, spin it 360° and place it in your room with AR.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/fk-icon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/fk-icon-180.png">
+<meta property="og:image" content="https://furniturekraze.vercel.app/assets/brand/fk-og.jpg">
+<meta property="og:site_name" content="FurnitureKraze">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" id="themeCss" href="assets/themes/brown.css">
+<link rel="preload" href="api/storefront" as="fetch" crossorigin="anonymous">
+</head>
+<body data-page="home">
+<div id="progress"></div>
+<div class="announce" aria-label="Offers"><div class="marquee" id="marquee"></div></div>
+<header class="mast" id="mast">
+  <div class="in">
+    <a class="wordmark" href="index.html" aria-label="FurnitureKraze home">
+      <img class="wm-mark" src="assets/brand/fk-logo-mark-light-sm.webp" alt="" width="60" height="38">
+      <img class="wm-word" src="assets/brand/fk-logo-word-light-sm.webp" alt="FurnitureKraze" width="148" height="22">
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <div class="dd"><a href="shop.html">Beds</a>
+        <div class="dd-menu">
+          <div class="dd-col"><b>By style</b><a href="divan-beds.html">Divan Beds</a><a href="ottoman-beds.html">Ottoman Beds</a><a href="upholstered-beds.html">Upholstered Beds</a><a href="wingback-beds.html">Wingback Beds</a><a href="sleigh-beds.html">Sleigh Beds</a><a href="shop.html">Shop all</a></div>
+          <div class="dd-col"><b>More for the bedroom</b><a href="headboards.html">Headboards</a><a href="storage-boxes.html">Storage Boxes</a><a href="pet-beds.html">Pet Beds</a><a href="bed-care.html">Bed Care</a></div>
+          <a class="dd-feat" href="studio.html"><img src="assets/img/hero-ottoman-bedroom.webp" alt=""><span>Design your own bed in 3D →</span></a>
+        </div>
+      </div>
+      <a href="mattresses.html">Mattresses</a>
+      <a href="storage-boxes.html">Storage</a>
+      <a href="studio.html">3D Studio</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="showroom.html">Showroom</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div class="hact">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="bagCount">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <!-- HERO -->
+  <section class="nx-hero" aria-labelledby="heroH">
+    <img class="nx-hero-img" src="assets/img/dk-banner-imperial.webp" alt="Imperial Velvet Wingback Bed in a warm lamplit bedroom" fetchpriority="high">
+    <div class="nx-hero-in wrap">
+      <p class="nx-k" data-reveal>FurnitureKraze · Handmade in the UK</p>
+      <h1 id="heroH" class="nx-h1 split" data-split>Beds made the way you sleep.</h1>
+      <p class="nx-lede" data-reveal style="--d:.35s">Upholstered frames, cut, padded and finished by hand in your size and your choice of 52 fabrics.</p>
+      <div class="nx-ctas" data-reveal style="--d:.5s">
+        <a href="shop.html" class="nx-btn">Explore collection</a>
+        <a href="studio.html" class="nx-btn line">Design your own</a>
+      </div>
+    </div>
+    <a class="nx-shown" id="heroShown" href="products/imperial-velvet-winged.html"><small>Shown</small><b>Imperial Velvet Wingback Bed</b><span>From £489 →</span></a>
+  </section>
+
+  <!-- USPS -->
+  <section class="nx-usps" id="usp" aria-label="Why FurnitureKraze">
+    <div class="wrap nx-usp-row">
+      <div class="nx-usp" data-reveal><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 22 22 5l5 5L10 27z"/><path d="M10 17l2 2M13 14l3 3M16 11l2 2M19 8l3 3"/></svg><div><b>Made to order</b><span>Handmade in your size</span></div></div>
+      <div class="nx-usp" data-reveal style="--d:.08s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="6"/><circle cx="21" cy="13" r="6"/><circle cx="15" cy="21" r="6"/></svg><div><b>52 fabrics</b><span>Free swatches posted to you</span></div></div>
+      <div class="nx-usp" data-reveal style="--d:.16s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 3.5 3.5L21 13"/></svg><div><b>3-year warranty</b><span>On every bed frame</span></div></div>
+      <div class="nx-usp" data-reveal style="--d:.24s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h16v12H3zM19 14h6l4 4v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Free UK delivery</b><span>With old-bed recycling</span></div></div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="nx-sec nx-cols" aria-labelledby="colH">
+    <div class="wrap nx-cols-in">
+      <div class="nx-cols-head">
+        <p class="nx-k" data-reveal>The collection</p>
+        <h2 id="colH" class="nx-h2 split" data-split>Designed for better sleep.</h2>
+        <p class="nx-p" data-reveal>Four ways to build your bed, each one made to order in the fabric and size you choose.</p>
+        <a class="nx-link" href="shop.html" data-reveal>View all beds <span>→</span></a>
+      </div>
+      <div class="nx-cards" id="nxCards">
+        <a class="nx-card" href="ottoman-beds.html" data-reveal><img src="assets/img/dk-ottoman.webp" alt="Ottoman bed with the storage base lifted" loading="lazy"><span class="nx-card-t"><b>Ottoman</b><i>→</i></span><span class="nx-card-s">Lift-up storage, hidden away.</span><span class="nx-card-n" data-g="ottoman"></span></a>
+        <a class="nx-card" href="divan-beds.html" data-reveal style="--d:.08s"><img src="assets/img/dk-divan.webp" alt="Grey divan bed with a buttoned headboard and drawers" loading="lazy"><span class="nx-card-t"><b>Divan</b><i>→</i></span><span class="nx-card-s">Drawers and a classic headboard.</span><span class="nx-card-n" data-g="divan"></span></a>
+        <a class="nx-card" href="wingback-beds.html" data-reveal style="--d:.16s"><img src="assets/img/dk-wingback.webp" alt="Emerald velvet wingback bed" loading="lazy"><span class="nx-card-t"><b>Wingback</b><i>→</i></span><span class="nx-card-s">A statement headboard.</span><span class="nx-card-n" data-g="wingback"></span></a>
+        <a class="nx-card" href="upholstered-beds.html" data-reveal style="--d:.24s"><img src="assets/img/dk-upholstered.webp" alt="Cream boucle upholstered bed" loading="lazy"><span class="nx-card-t"><b>Upholstered</b><i>→</i></span><span class="nx-card-s">Soft, tailored frames.</span><span class="nx-card-n" data-g="upholstered"></span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BESTSELLERS RAIL -->
+  <section class="nx-sec nx-light nx-best" aria-labelledby="bestH">
+    <div class="wrap">
+      <div class="nx-row-head">
+        <div><p class="nx-k" data-reveal>Bestsellers</p><h2 id="bestH" class="nx-h2 split" data-split>Most loved this season.</h2></div>
+        <div class="nx-row-tools"><a class="nx-link" href="shop.html">Shop all beds <span>→</span></a><button class="nx-rb" id="bestPrev" aria-label="Scroll back">←</button><button class="nx-rb" id="bestNext" aria-label="Scroll forward">→</button></div>
+      </div>
+    </div>
+    <div class="nx-rail" id="bestRail"></div>
+  </section>
+
+  <!-- SPOTLIGHT (real 3D models) -->
+  <section class="nx-spot" id="spot" aria-labelledby="spotH">
+    <div class="nx-spot-stage"><div id="spotCanvas" aria-label="3D model of the bed. Drag to turn it."></div><img class="nx-spot-fallback" src="assets/img/dk-spot.webp" alt="" hidden><span class="nx-spot-hint">Real 3D model · drag to turn</span></div>
+    <div class="nx-spot-info">
+      <div class="nx-spot-count"><span id="spotI">01</span> / <span id="spotN">04</span></div>
+      <p class="nx-k">In the spotlight</p>
+      <h2 id="spotH" class="nx-h2 sm"><span id="spotName">Imperial Velvet Wingback Bed</span></h2>
+      <p class="nx-p" id="spotDesc"></p>
+      <dl class="nx-spec">
+        <div><dt>Style</dt><dd id="spotType"></dd></div>
+        <div><dt>Sizes</dt><dd>Single to Super King</dd></div>
+        <div><dt>Colour</dt><dd><span class="nx-dots" id="spotSw" role="group" aria-label="Try a fabric"></span><small id="spotCol"></small></dd></div>
+      </dl>
+      <div class="nx-spot-buy"><b id="spotPrice"></b><a class="nx-btn line" id="spotLink" href="shop.html">View product</a></div>
+      <div class="nx-arrows"><button id="spotPrev" aria-label="Previous bed">←</button><button id="spotNext" aria-label="Next bed">→</button></div>
+    </div>
+  </section>
+
+
+  <!-- HOW IT'S MADE -->
+  <section class="nx-sec nx-steps" aria-labelledby="stepsH">
+    <div class="wrap">
+      <div class="nx-row-head"><div><p class="nx-k" data-reveal>Made to order</p><h2 id="stepsH" class="nx-h2 split" data-split>From your choice to your door.</h2></div><p class="nx-p" data-reveal>Every bed is built for one bedroom only: yours. Here is how it gets there.</p></div>
+      <ol class="nx-step-list">
+        <li data-reveal><span>01</span><b>Choose your frame</b><p>Ottoman, divan, wingback or upholstered, with the headboard height you want.</p></li>
+        <li data-reveal style="--d:.08s"><span>02</span><b>Pick size and fabric</b><p>Single to Super King in any of 52 fabrics. Free swatches if you want to see them first.</p></li>
+        <li data-reveal style="--d:.16s"><span>03</span><b>We build it by hand</b><p>Cut, padded and upholstered in the UK on a solid hardwood frame.</p></li>
+        <li data-reveal style="--d:.24s"><span>04</span><b>Delivered to your room</b><p>Free UK delivery, with optional assembly and old-bed recycling.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CRAFT + NUMBERS -->
+  <section class="nx-craft" aria-labelledby="craftH">
+    <figure class="nx-craft-img" data-reveal="scale"><img src="assets/img/dk-craft.webp" alt="Upholsterer stretching velvet over a padded headboard" loading="lazy"></figure>
+    <div class="nx-craft-in">
+      <p class="nx-k" data-reveal>The workshop</p>
+      <h2 id="craftH" class="nx-h2 split" data-split>Built by hand, built to last.</h2>
+      <p class="nx-p" data-reveal>Solid hardwood frames, hand-finished upholstery and a three-year guarantee on every bed. No flat-pack, no shortcuts.</p>
+      <dl class="nx-nums">
+        <div data-reveal><dt>52</dt><dd>fabrics to choose from</dd></div>
+        <div data-reveal style="--d:.08s"><dt>117</dt><dd>beds and bedroom pieces</dd></div>
+        <div data-reveal style="--d:.16s"><dt>3 yrs</dt><dd>warranty on every frame</dd></div>
+        <div data-reveal style="--d:.24s"><dt>£0</dt><dd>UK delivery</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="nx-sec nx-light nx-mat" aria-labelledby="matH">
+    <div class="wrap nx-mat-in">
+      <div class="nx-mat-head">
+        <h2 id="matH" class="nx-h2 split" data-split>Materials matter.</h2>
+        <p class="nx-p" data-reveal>Velvet, teddy, wool and solid hardwood. Order up to six swatches free and see each one in your own light.</p>
+        <a class="nx-link" href="help.html" data-reveal>Order free swatches <span>→</span></a>
+      </div>
+      <div class="nx-mats">
+        <figure data-reveal><img src="assets/img/dk-craft.webp" alt="Upholsterer stretching velvet over a padded headboard" loading="lazy" style="object-position:70% 50%"><figcaption>Solid hardwood frames</figcaption></figure>
+        <figure data-reveal style="--d:.06s"><img src="assets/swatches/eb76efa1d841.jpg" alt="" loading="lazy"><figcaption>Plush velvet</figcaption></figure>
+        <figure data-reveal style="--d:.12s"><img src="assets/swatches/6d95af63c198.jpg" alt="" loading="lazy"><figcaption>Crushed velvet</figcaption></figure>
+        <figure data-reveal style="--d:.18s"><img src="assets/swatches/c7aff7697a2f.jpg" alt="" loading="lazy"><figcaption>Teddy</figcaption></figure>
+        <figure data-reveal style="--d:.24s"><img src="assets/swatches/0f6058653603.jpg" alt="" loading="lazy"><figcaption>Wool</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SEE IT IN YOUR ROOM -->
+  <section class="nx-sec nx-ar" aria-labelledby="arH">
+    <div class="wrap nx-ar-in">
+      <figure class="nx-ar-img" data-reveal="scale"><img src="assets/img/dk-banner-sofia.webp" alt="Navy Sofia Sleigh bed in a warm bedroom" loading="lazy"></figure>
+      <div>
+        <p class="nx-k" data-reveal>3D and AR</p>
+        <h2 id="arH" class="nx-h2 split" data-split>See it in your room first.</h2>
+        <p class="nx-p" data-reveal>Spin any bed in 360°, open the storage, try every fabric, then place it on your own bedroom floor with your phone camera before you buy.</p>
+        <ul class="nx-ticks" data-reveal>
+          <li>Real 3D models of our beds</li>
+          <li>Recolour in any of 52 fabrics</li>
+          <li>AR on iPhone and Android</li>
+        </ul>
+        <div class="nx-ctas" data-reveal><a href="studio.html" class="nx-btn">Open the 3D studio</a><a href="showroom.html" class="nx-btn line">360° showroom</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS (shown only when live reviews exist) -->
+  <section class="nx-sec nx-rv" aria-labelledby="rvH">
+    <div class="wrap nx-rv-in">
+      <h2 id="rvH" class="nx-h2 sm">In their words.</h2>
+      <div><p class="quote" id="quote"></p><div class="who"><i id="whoI"></i><div><b id="whoN"></b><small id="whoP"></small></div></div><div class="rv-dots" id="rvDots"></div></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="nx-sec nx-explore" aria-label="Explore">
+    <div class="wrap teasers">
+      <a class="teaser" href="studio.html" data-reveal><img src="assets/img/dk-spot.webp" alt="" loading="lazy"><span><small>3D studio</small><b>Design your own bed</b><i>Frame, headboard, fabric, size →</i></span></a>
+      <a class="teaser" href="showroom.html" data-reveal style="--d:.08s"><img src="assets/img/dk-hero.webp" alt="" loading="lazy" style="object-position:78% 50%"><span><small>360° showroom</small><b>Walk around our beds</b><i>Drag to look around →</i></span></a>
+      <a class="teaser" href="mattresses.html" data-reveal style="--d:.16s"><img src="assets/img/dk-upholstered.webp" alt="" loading="lazy"><span><small>Mattresses</small><b>Pocket-sprung &amp; memory</b><i>Shop mattresses →</i></span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="news">
+      <h2>Sleep on <em>it.</em></h2>
+      <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn light">Join the list</button></form>
+    </div>
+    <div class="fgrid">
+      <div><a class="wordmark" href="index.html"><img class="wm-mark" src="assets/brand/fk-logo-mark-light-sm.webp" alt="" width="60" height="38"><img class="wm-word" src="assets/brand/fk-logo-word-light-sm.webp" alt="FurnitureKraze" width="148" height="22"></a><p style="max-width:22rem;font-size:.9rem">Handmade beds made to order and delivered across the UK.</p></div>
+      <div><h4>Beds</h4><ul><li><a href="divan-beds.html">Divan Beds</a></li><li><a href="ottoman-beds.html">Ottoman Beds</a></li><li><a href="upholstered-beds.html">Upholstered Beds</a></li><li><a href="wingback-beds.html">Wingback Beds</a></li><li><a href="sleigh-beds.html">Sleigh Beds</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="mattresses.html">Mattresses</a></li><li><a href="storage-boxes.html">Storage Boxes</a></li><li><a href="pet-beds.html">Pet Beds</a></li><li><a href="headboards.html">Headboards</a></li><li><a href="bed-care.html">Bed Care</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="studio.html">3D studio</a></li><li><a href="lookbook.html">Lookbook</a></li><li><a href="showroom.html">360° showroom</a></li><li><a href="help.html">Help &amp; delivery</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 <span data-biz="legal_name">FurnitureKraze</span><span data-biz-if="company_no" hidden> · Company no. <span data-biz="company_no"></span></span><span data-biz-if="vat_no" hidden> · VAT <span data-biz="vat_no"></span></span></span><span class="flegal"><a href="delivery-returns.html">Delivery &amp; returns</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></span></div>
+  </div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <header><h2>Your <em>bag</em></h2><button class="icon-btn" id="dClose" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="d-items" id="dItems"></div><div class="d-foot" id="dFoot"></div>
+</aside>
+<div class="search" id="search" role="dialog" aria-label="Search" aria-hidden="true">
+  <div class="in">
+    <div class="bar"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sInput" type="search" placeholder="Search ottoman, velvet, mattress…" aria-label="Search the store"><button class="icon-btn" id="sClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="s-res" id="sRes"></div>
+  </div>
+</div>
+<div class="cam" id="cam" aria-label="Camera room preview">
+  <video id="camVideo" playsinline muted autoplay></video><div class="fake-room" id="fakeRoom" hidden></div>
+  <div id="camStage"></div><div class="reticle" id="reticle"></div>
+  <div class="cam-top"><div><b id="camName"></b><div id="camMsg">Drag to turn · slide to resize</div></div><button class="icon-btn" id="camClose" aria-label="Close camera preview" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="cam-ui"><label>Size <input type="range" id="camScale" min="0.4" max="1.6" step="0.01" value="1"></label><button class="pill" id="camSnap">Save photo</button></div>
+</div>
+<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script>window.ROOT="";</script>
+<script defer src="assets/fk-data.js?v=313192ca"></script>
+<script defer src="assets/fk-live.js?v=ccb059f8" data-load="fk-engine.js?v=994dbdcc fk-ui.js?v=aa996ba9"></script>
+
+<div class="pal" role="group" aria-label="Colour options">
+  <span class="pal-t">Colour options</span>
+  <button data-t="brown" style="--a:#2a211b;--b:#f3ede4;--c:#c8a06a" aria-pressed="true"><i></i>Warm brown</button>
+  <button data-t="navy" style="--a:#1c2433;--b:#f3ede4;--c:#c8a06a" aria-pressed="false"><i></i>Midnight navy</button>
+  <button data-t="graphite" style="--a:#26282b;--b:#f5f2ec;--c:#d4b98c" aria-pressed="false"><i></i>Graphite</button>
+  <button data-t="oxblood" style="--a:#3b1f24;--b:#f4ebe6;--c:#c9a06b" aria-pressed="false"><i></i>Oxblood</button>
+</div>
+<style>
+.pal{position:fixed;z-index:500;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:8px;background:#ffffff;border:1px solid #00000022;border-radius:4px;box-shadow:0 18px 40px -16px #0007;font:500 12px/1 "Jost",system-ui,sans-serif;color:#1a1a1a;max-width:calc(100vw - 20px);overflow-x:auto}
+.pal-t{padding:0 8px 0 6px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;color:#777;white-space:nowrap}
+.pal button{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #0000001a;border-radius:3px;background:#fff;color:#1a1a1a;font:inherit;white-space:nowrap;cursor:pointer}
+.pal button[aria-pressed="true"]{border-color:#1a1a1a;background:#f4f1ec}
+.pal i{display:block;width:30px;height:14px;border-radius:2px;background:linear-gradient(90deg,var(--a) 0 45%,var(--b) 45% 75%,var(--c) 75%);box-shadow:inset 0 0 0 1px #0002}
+@media (max-width:640px){.pal{bottom:10px;padding:6px;gap:4px}.pal-t{display:none}.pal button{padding:8px 9px;gap:6px;font-size:11px}.pal i{width:20px}}
+</style>
+<script>
+(function(){var css=document.getElementById('themeCss'),btns=[].slice.call(document.querySelectorAll('.pal button'));
+function set(t,push){css.href='assets/themes/'+t+'.css';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});if(push)history.replaceState(null,'','?t='+t)}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t,true)})});
+var q=new URLSearchParams(location.search).get('t');if(q&&btns.some(function(b){return b.dataset.t===q}))set(q,false);})();
+</script>
+</body>
+</html>
